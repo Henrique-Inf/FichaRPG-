@@ -14,6 +14,7 @@ pacto = 0
 ancestralidade = 0
 dominio = 0
 origem = 0
+estilo_luta = 0
 
 # Espaços de Magia
 espacos_nivel_1 = 0
@@ -60,6 +61,7 @@ escolha_magia = 0
 escolha_patrono = 0
 escolha_dominio = 0
 escolha_origem = 0
+escolha_estilo = 0
 
 # Outras variaveis
 ferramenta_artesao = 0
@@ -1756,5 +1758,100 @@ elif classe == 6:
         else: print("\n[ERRO] Opção inválida!")
 
     magias.extend([magia_classe_1, magia_classe_2])
+
+# --- CLASSE: GUERREIRO ---
+elif classe == 7:
+    tamanho_dado_vida = 10
+    quantia_dado_por_nivel = 1
+    vida_max = vida_max + tamanho_dado_vida
+    
+    # O Guerreiro não possui magia, zerando espaços para evitar erros
+    espacos_nivel_1 = 0
+    espacos_nivel_2 = 0
+    espacos_nivel_3 = 0
+    espacos_nivel_4 = 0
+    espacos_nivel_5 = 0
+
+    proficiencia_classe_1 = "Proficiência em todas as armaduras e escudos\n"
+    proficiencia_classe_2 = "Proficiência em armas simples e marciais\n"
+    proficiencia_classe_3 = "Proficiência em testes de resistência de Força\n"
+    proficiencia_classe_4 = "Proficiência em testes de resistência de Constituição\n"
+    proficiencias.extend([proficiencia_classe_1, proficiencia_classe_2, proficiencia_classe_3, proficiencia_classe_4])
+
+    caracteristica_classe_1 = "Retomar o Fôlego: Você pode usar uma ação bônus para recuperar 1d10 + seu nível de guerreiro em PV (1 uso por descanso curto ou longo)\n"
+    caracteristicas.append(caracteristica_classe_1)
+
+    # --- Escolha do Estilo de Luta ---
+    while True:
+        escolha_estilo = int(input("\nGuerreiro: Escolha seu Estilo de Luta:\n1-Arquearia\n2-Defesa\n3-Duelo\n4-Combate com Armas Grandes\n5-Proteção\n6-Combate com Duas Armas\n"))
+        
+        if escolha_estilo == 1:
+            estilo_luta = "Arquearia\n"
+            caracteristica_classe_2 = "Estilo de Luta (Arquearia): Você ganha +2 de bônus nas jogadas de ataque com armas à distância\n"
+            caracteristicas.append(caracteristica_classe_2)
+            break
+        elif escolha_estilo == 2:
+            estilo_luta = "Defesa\n"
+            caracteristica_classe_2 = "Estilo de Luta (Defesa): Enquanto estiver usando armadura, você ganha +1 de bônus na sua CA\n"
+            caracteristicas.append(caracteristica_classe_2)
+            break
+        elif escolha_estilo == 3:
+            estilo_luta = "Duelo\n"
+            caracteristica_classe_2 = "Estilo de Luta (Duelo): Quando empunhar uma arma corpo-a-corpo em uma mão e nenhuma outra arma, você ganha +2 nas jogadas de dano com essa arma\n"
+            caracteristicas.append(caracteristica_classe_2)
+            break
+        elif escolha_estilo == 4:
+            estilo_luta = "Combate com Armas Grandes\n"
+            caracteristica_classe_2 = "Estilo de Luta (Armas Grandes): Você pode rolar novamente um 1 ou 2 no dado de dano de um ataque com arma corpo-a-corpo que esteja segurando com as duas mãos\n"
+            caracteristicas.append(caracteristica_classe_2)
+            break
+        elif escolha_estilo == 5:
+            estilo_luta = "Proteção\n"
+            caracteristica_classe_2 = "Estilo de Luta (Proteção): Quando uma criatura atacar um alvo adjacente a você, você pode usar sua reação para impor desvantagem (precisa usar escudo)\n"
+            caracteristicas.append(caracteristica_classe_2)
+            break
+        elif escolha_estilo == 6:
+            estilo_luta = "Combate com Duas Armas\n"
+            caracteristica_classe_2 = "Estilo de Luta (Duas Armas): Quando lutar com duas armas, você pode adicionar seu modificador de habilidade ao dano do segundo ataque\n"
+            caracteristicas.append(caracteristica_classe_2)
+            break
+        else:
+            print("\n[ERRO] Opção inválida!")
+
+    # --- 2 Perícias ---
+    print("\nGuerreiro: Você ganha proficiência em DUAS perícias da lista da sua classe.")
+    # Primeira Perícia
+    while True:
+        escolha_pericia_1 = int(input("Escolha a PRIMEIRA perícia:\n1-Acrobacia\n2-Atletismo\n3-História\n4-Intimidação\n5-Intuição\n6-Lidar com Animais\n7-Percepção\n8-Sobrevivência\n"))
+        
+        if escolha_pericia_1 == 1: pericia_classe_1 = "Acrobacia\n"; break
+        elif escolha_pericia_1 == 2: pericia_classe_1 = "Atletismo\n"; break
+        elif escolha_pericia_1 == 3: pericia_classe_1 = "História\n"; break
+        elif escolha_pericia_1 == 4: pericia_classe_1 = "Intimidação\n"; break
+        elif escolha_pericia_1 == 5: pericia_classe_1 = "Intuição\n"; break
+        elif escolha_pericia_1 == 6: pericia_classe_1 = "Lidar com Animais\n"; break
+        elif escolha_pericia_1 == 7: pericia_classe_1 = "Percepção\n"; break
+        elif escolha_pericia_1 == 8: pericia_classe_1 = "Sobrevivência\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    # Segunda Perícia
+    while True:
+        escolha_pericia_2 = int(input("Escolha a SEGUNDA perícia (deve ser diferente da primeira):\n1-Acrobacia\n2-Atletismo\n3-História\n4-Intimidação\n5-Intuição\n6-Lidar com Animais\n7-Percepção\n8-Sobrevivência\n"))
+        
+        if escolha_pericia_2 == escolha_pericia_1:
+            print("\n[ERRO] Você já escolheu essa perícia! Escolha uma diferente.")
+            continue
+            
+        if escolha_pericia_2 == 1: pericia_classe_2 = "Acrobacia\n"; break
+        elif escolha_pericia_2 == 2: pericia_classe_2 = "Atletismo\n"; break
+        elif escolha_pericia_2 == 3: pericia_classe_2 = "História\n"; break
+        elif escolha_pericia_2 == 4: pericia_classe_2 = "Intimidação\n"; break
+        elif escolha_pericia_2 == 5: pericia_classe_2 = "Intuição\n"; break
+        elif escolha_pericia_2 == 6: pericia_classe_2 = "Lidar com Animais\n"; break
+        elif escolha_pericia_2 == 7: pericia_classe_2 = "Percepção\n"; break
+        elif escolha_pericia_2 == 8: pericia_classe_2 = "Sobrevivência\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    pericias.extend([pericia_classe_1, pericia_classe_2])
 
 input("\nClique enter para sair...")
