@@ -1854,4 +1854,110 @@ elif classe == 7:
             
     pericias.extend([pericia_classe_1, pericia_classe_2])
 
+# --- CLASSE: LADINO ---
+elif classe == 8:
+    tamanho_dado_vida = 8
+    quantia_dado_por_nivel = 1
+    vida_max = vida_max + tamanho_dado_vida
+    
+    # O Ladino não possui magia no nível 1, zerando espaços para evitar erros
+    espacos_nivel_1 = 0
+    espacos_nivel_2 = 0
+    espacos_nivel_3 = 0
+    espacos_nivel_4 = 0
+    espacos_nivel_5 = 0
+
+    proficiencia_classe_1 = "Proficiência em armaduras leves\n"
+    proficiencia_classe_2 = "Proficiência com armas simples, bestas de mão, espadas longas, rapieiras e espadas curtas\n"
+    proficiencia_classe_3 = "Proficiência com Ferramentas de Ladrão\n"
+    proficiencia_classe_4 = "Proficiência em testes de resistência de Destreza\n"
+    proficiencia_classe_5 = "Proficiência em testes de resistência de Inteligência\n"
+    proficiencias.extend([proficiencia_classe_1, proficiencia_classe_2, proficiencia_classe_3, proficiencia_classe_4, proficiencia_classe_5])
+
+    caracteristica_classe_1 = "Especialização: Escolha duas de suas proficiências em perícias (ou ferramentas de ladrão). Seu bônus de proficiência é dobrado em testes com elas\n"
+    caracteristica_classe_2 = "Ataque Furtivo (1d6): Uma vez por turno, você pode causar 1d6 de dano extra em uma criatura que você atingir, desde que tenha vantagem no ataque ou um aliado esteja adjacente ao alvo\n"
+    caracteristica_classe_3 = "Gíria de Ladrão: Você entende e pode se comunicar usando a linguagem secreta dos ladinos\n"
+    caracteristicas.extend([caracteristica_classe_1, caracteristica_classe_2, caracteristica_classe_3])
+
+    # O Ladino ganha o idioma Gíria de Ladrão automaticamente
+    idiomas.append("Gíria de Ladrão\n")
+
+    # --- 4 Perícias ---
+    print("\nLadino: Você ganha proficiência em QUATRO perícias da lista da sua classe.")
+    
+    # Primeira Perícia
+    while True:
+        escolha_pericia_1 = int(input("Escolha a PRIMEIRA perícia:\n1-Acrobacia\n2-Atletismo\n3-Atuação\n4-Enganação\n5-Furtividade\n6-Intimidação\n7-Intuição\n8-Investigação\n9-Percepção\n10-Persuasão\n11-Prestidigitação\n"))
+        if escolha_pericia_1 == 1: pericia_classe_1 = "Acrobacia\n"; break
+        elif escolha_pericia_1 == 2: pericia_classe_1 = "Atletismo\n"; break
+        elif escolha_pericia_1 == 3: pericia_classe_1 = "Atuação\n"; break
+        elif escolha_pericia_1 == 4: pericia_classe_1 = "Enganação\n"; break
+        elif escolha_pericia_1 == 5: pericia_classe_1 = "Furtividade\n"; break
+        elif escolha_pericia_1 == 6: pericia_classe_1 = "Intimidação\n"; break
+        elif escolha_pericia_1 == 7: pericia_classe_1 = "Intuição\n"; break
+        elif escolha_pericia_1 == 8: pericia_classe_1 = "Investigação\n"; break
+        elif escolha_pericia_1 == 9: pericia_classe_1 = "Percepção\n"; break
+        elif escolha_pericia_1 == 10: pericia_classe_1 = "Persuasão\n"; break
+        elif escolha_pericia_1 == 11: pericia_classe_1 = "Prestidigitação\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    # Segunda Perícia
+    while True:
+        escolha_pericia_2 = int(input("Escolha a SEGUNDA perícia:\n1-Acrobacia\n2-Atletismo\n3-Atuação\n4-Enganação\n5-Furtividade\n6-Intimidação\n7-Intuição\n8-Investigação\n9-Percepção\n10-Persuasão\n11-Prestidigitação\n"))
+        if escolha_pericia_2 == escolha_pericia_1:
+            print("\n[ERRO] Você já escolheu essa perícia! Escolha uma diferente.")
+            continue
+        if escolha_pericia_2 == 1: pericia_classe_2 = "Acrobacia\n"; break
+        elif escolha_pericia_2 == 2: pericia_classe_2 = "Atletismo\n"; break
+        elif escolha_pericia_2 == 3: pericia_classe_2 = "Atuação\n"; break
+        elif escolha_pericia_2 == 4: pericia_classe_2 = "Enganação\n"; break
+        elif escolha_pericia_2 == 5: pericia_classe_2 = "Furtividade\n"; break
+        elif escolha_pericia_2 == 6: pericia_classe_2 = "Intimidação\n"; break
+        elif escolha_pericia_2 == 7: pericia_classe_2 = "Intuição\n"; break
+        elif escolha_pericia_2 == 8: pericia_classe_2 = "Investigação\n"; break
+        elif escolha_pericia_2 == 9: pericia_classe_2 = "Percepção\n"; break
+        elif escolha_pericia_2 == 10: pericia_classe_2 = "Persuasão\n"; break
+        elif escolha_pericia_2 == 11: pericia_classe_2 = "Prestidigitação\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+
+    # Terceira Perícia
+    while True:
+        escolha_pericia_3 = int(input("Escolha a TERCEIRA perícia:\n1-Acrobacia\n2-Atletismo\n3-Atuação\n4-Enganação\n5-Furtividade\n6-Intimidação\n7-Intuição\n8-Investigação\n9-Percepção\n10-Persuasão\n11-Prestidigitação\n"))
+        if escolha_pericia_3 in [escolha_pericia_1, escolha_pericia_2]:
+            print("\n[ERRO] Perícia repetida! Escolha uma diferente.")
+            continue
+        if escolha_pericia_3 == 1: pericia_classe_3 = "Acrobacia\n"; break
+        elif escolha_pericia_3 == 2: pericia_classe_3 = "Atletismo\n"; break
+        elif escolha_pericia_3 == 3: pericia_classe_3 = "Atuação\n"; break
+        elif escolha_pericia_3 == 4: pericia_classe_3 = "Enganação\n"; break
+        elif escolha_pericia_3 == 5: pericia_classe_3 = "Furtividade\n"; break
+        elif escolha_pericia_3 == 6: pericia_classe_3 = "Intimidação\n"; break
+        elif escolha_pericia_3 == 7: pericia_classe_3 = "Intuição\n"; break
+        elif escolha_pericia_3 == 8: pericia_classe_3 = "Investigação\n"; break
+        elif escolha_pericia_3 == 9: pericia_classe_3 = "Percepção\n"; break
+        elif escolha_pericia_3 == 10: pericia_classe_3 = "Persuasão\n"; break
+        elif escolha_pericia_3 == 11: pericia_classe_3 = "Prestidigitação\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+
+    # Quarta Perícia
+    while True:
+        escolha_pericia_4 = int(input("Escolha a QUARTA perícia:\n1-Acrobacia\n2-Atletismo\n3-Atuação\n4-Enganação\n5-Furtividade\n6-Intimidação\n7-Intuição\n8-Investigação\n9-Percepção\n10-Persuasão\n11-Prestidigitação\n"))
+        if escolha_pericia_4 in [escolha_pericia_1, escolha_pericia_2, escolha_pericia_3]:
+            print("\n[ERRO] Perícia repetida! Escolha uma diferente.")
+            continue
+        if escolha_pericia_4 == 1: pericia_classe_4 = "Acrobacia\n"; break
+        elif escolha_pericia_4 == 2: pericia_classe_4 = "Atletismo\n"; break
+        elif escolha_pericia_4 == 3: pericia_classe_4 = "Atuação\n"; break
+        elif escolha_pericia_4 == 4: pericia_classe_4 = "Enganação\n"; break
+        elif escolha_pericia_4 == 5: pericia_classe_4 = "Furtividade\n"; break
+        elif escolha_pericia_4 == 6: pericia_classe_4 = "Intimidação\n"; break
+        elif escolha_pericia_4 == 7: pericia_classe_4 = "Intuição\n"; break
+        elif escolha_pericia_4 == 8: pericia_classe_4 = "Investigação\n"; break
+        elif escolha_pericia_4 == 9: pericia_classe_4 = "Percepção\n"; break
+        elif escolha_pericia_4 == 10: pericia_classe_4 = "Persuasão\n"; break
+        elif escolha_pericia_4 == 11: pericia_classe_4 = "Prestidigitação\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    pericias.extend([pericia_classe_1, pericia_classe_2, pericia_classe_3, pericia_classe_4])
+
 input("\nClique enter para sair...")
