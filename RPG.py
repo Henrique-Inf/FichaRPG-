@@ -12,6 +12,7 @@ visao_no_escuro = False
 visao_no_escuro_distancia = 0.0
 pacto = 0
 ancestralidade = 0
+dominio = 0
 
 # Espaços de Magia
 espacos_nivel_1 = 0
@@ -56,6 +57,7 @@ escolha_pericia_3 = 0
 escolha_instrumento = 0
 escolha_magia = 0
 escolha_patrono = 0
+escolha_dominio = 0
 
 # Outras variaveis
 ferramenta_artesao = 0
@@ -1278,6 +1280,182 @@ elif classe == 3:
         elif escolha_magia_2 == 4: magia_classe_2 = "Enfeitiçar Pessoa\n"; break
         elif escolha_magia_2 == 5: magia_classe_2 = "Proteção contra o Bem e Mal\n"; break
         elif escolha_magia_2 == 6: magia_classe_2 = "Recuo Acelerado\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+
+    magias.extend([magia_classe_1, magia_classe_2])
+
+# --- CLASSE: CLÉRIGO ---
+elif classe == 4:
+    tamanho_dado_vida = 8
+    quantia_dado_por_nivel = 1
+    vida_max = vida_max + tamanho_dado_vida
+    
+    # O Clérigo possui magia divina, começando com 2 espaços no nível 1
+    espacos_nivel_1 = 2
+    espacos_nivel_2 = 0
+    espacos_nivel_3 = 0
+    espacos_nivel_4 = 0
+    espacos_nivel_5 = 0
+
+    proficiencia_classe_1 = "Proficiência em armaduras leves\n"
+    proficiencia_classe_2 = "Proficiência em armaduras médias\n"
+    proficiencia_classe_3 = "Proficiência em escudos\n"
+    proficiencia_classe_4 = "Proficiência com armas simples\n"
+    proficiencia_classe_5 = "Proficiência em testes de resistência de Sabedoria\n"
+    proficiencia_classe_6 = "Proficiência em testes de resistência de Carisma\n"
+    proficiencias.extend([proficiencia_classe_1, proficiencia_classe_2, proficiencia_classe_3, proficiencia_classe_4, proficiencia_classe_5, proficiencia_classe_6])
+
+    caracteristica_classe_1 = "Conjuração (Clérigo): Sabedoria é o seu atributo de conjuração\n"
+    caracteristica_classe_2 = "Domínio Divino: Você escolheu um domínio que define sua divindade e lhe concede magias de domínio\n"
+    caracteristicas.extend([caracteristica_classe_1, caracteristica_classe_2])
+
+    # --- Escolha do Domínio ---
+    while True:
+        escolha_dominio = int(input("\nClérigo: Escolha seu Domínio Divino:\n1-Conhecimento\n2-Vida\n3-Luz\n4-Natureza\n5-Tempestade\n6-Enganação\n7-Guerra\n"))
+        if escolha_dominio == 1:
+            dominio = "Conhecimento\n"
+            caracteristica_classe_3 = "Domínio do Conhecimento: Você aprende dois idiomas extras e tem proficiência dobrada em duas perícias de conhecimento\n"
+            caracteristicas.append(caracteristica_classe_3)
+            break
+        elif escolha_dominio == 2:
+            dominio = "Vida\n"
+            caracteristica_classe_3 = "Domínio da Vida: Você ganha proficiência com armaduras pesadas e suas magias de cura são mais eficazes\n"
+            caracteristicas.append(caracteristica_classe_3)
+            # Adiciona armadura pesada automaticamente
+            proficiencias.append("Proficiência em armaduras pesadas\n")
+            break
+        elif escolha_dominio == 3:
+            dominio = "Luz\n"
+            caracteristica_classe_3 = "Domínio da Luz: Você aprende o truque Luz e pode usar Chama Reveladora para impor desvantagem em ataques\n"
+            caracteristicas.append(caracteristica_classe_3)
+            truques.append("Luz\n")
+            break
+        elif escolha_dominio == 4:
+            dominio = "Natureza\n"
+            caracteristica_classe_3 = "Domínio da Natureza: Você ganha proficiência com armaduras pesadas e aprende um truque de Druida\n"
+            caracteristicas.append(caracteristica_classe_3)
+            proficiencias.append("Proficiência em armaduras pesadas\n")
+            break
+        elif escolha_dominio == 5:
+            dominio = "Tempestade\n"
+            caracteristica_classe_3 = "Domínio da Tempestade: Você ganha proficiência com armas marciais, armaduras pesadas e pode revidar ataques com eletricidade\n"
+            caracteristicas.append(caracteristica_classe_3)
+            proficiencias.extend(["Proficiência em armaduras pesadas\n", "Proficiência com armas marciais\n"])
+            break
+        elif escolha_dominio == 6:
+            dominio = "Enganação\n"
+            caracteristica_classe_3 = "Domínio da Enganação: Você pode conceder vantagem em testes de Furtividade para outra criatura\n"
+            caracteristicas.append(caracteristica_classe_3)
+            break
+        elif escolha_dominio == 7:
+            dominio = "Guerra\n"
+            caracteristica_classe_3 = "Domínio da Guerra: Você ganha proficiência com armas marciais, armaduras pesadas e pode fazer ataques extras como ação bônus\n"
+            caracteristicas.append(caracteristica_classe_3)
+            proficiencias.extend(["Proficiência em armaduras pesadas\n", "Proficiência com armas marciais\n"])
+            break
+        else:
+            print("\n[ERRO] Opção inválida!")
+
+    # --- 2 Perícias ---
+    print("\nClérigo: Você ganha proficiência em DUAS perícias da lista da sua classe.")
+    # Primeira Perícia do Clérigo
+    while True:
+        escolha_pericia_1 = int(input("Escolha a PRIMEIRA perícia:\n1-História\n2-Intuição\n3-Medicina\n4-Persuasão\n5-Religião\n"))
+        
+        if escolha_pericia_1 == 1: pericia_classe_1 = "História\n"; break
+        elif escolha_pericia_1 == 2: pericia_classe_1 = "Intuição\n"; break
+        elif escolha_pericia_1 == 3: pericia_classe_1 = "Medicina\n"; break
+        elif escolha_pericia_1 == 4: pericia_classe_1 = "Persuasão\n"; break
+        elif escolha_pericia_1 == 5: pericia_classe_1 = "Religião\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    # Segunda Perícia do Clérigo
+    while True:
+        escolha_pericia_2 = int(input("Escolha a SEGUNDA perícia (deve ser diferente da primeira):\n1-História\n2-Intuição\n3-Medicina\n4-Persuasão\n5-Religião\n"))
+        
+        if escolha_pericia_2 == escolha_pericia_1:
+            print("\n[ERRO] Você já escolheu essa perícia! Escolha uma diferente.")
+            continue
+            
+        if escolha_pericia_2 == 1: pericia_classe_2 = "História\n"; break
+        elif escolha_pericia_2 == 2: pericia_classe_2 = "Intuição\n"; break
+        elif escolha_pericia_2 == 3: pericia_classe_2 = "Medicina\n"; break
+        elif escolha_pericia_2 == 4: pericia_classe_2 = "Persuasão\n"; break
+        elif escolha_pericia_2 == 5: pericia_classe_2 = "Religião\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    pericias.extend([pericia_classe_1, pericia_classe_2])
+
+    # --- 3 Truques ---
+    print("\nClérigo: Escolha TRÊS truques.")
+    # Primeiro Truque
+    while True:
+        escolha_truque_1 = int(input("Escolha o PRIMEIRO truque:\n1-Chama Sagrada\n2-Consertar\n3-Orientação\n4-Resistência\n5-Taumaturgia\n"))
+        if escolha_truque_1 == 1: truque_classe_1 = "Chama Sagrada\n"; break
+        elif escolha_truque_1 == 2: truque_classe_1 = "Consertar\n"; break
+        elif escolha_truque_1 == 3: truque_classe_1 = "Orientação\n"; break
+        elif escolha_truque_1 == 4: truque_classe_1 = "Resistência\n"; break
+        elif escolha_truque_1 == 5: truque_classe_1 = "Taumaturgia\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+
+    # Segundo Truque
+    while True:
+        escolha_truque_2 = int(input("Escolha o SEGUNDO truque (deve ser diferente do primeiro):\n1-Chama Sagrada\n2-Consertar\n3-Orientação\n4-Resistência\n5-Taumaturgia\n"))
+        if escolha_truque_2 == escolha_truque_1:
+            print("\n[ERRO] Truque repetido!")
+            continue
+        if escolha_truque_2 == 1: truque_classe_2 = "Chama Sagrada\n"; break
+        elif escolha_truque_2 == 2: truque_classe_2 = "Consertar\n"; break
+        elif escolha_truque_2 == 3: truque_classe_2 = "Orientação\n"; break
+        elif escolha_truque_2 == 4: truque_classe_2 = "Resistência\n"; break
+        elif escolha_truque_2 == 5: truque_classe_2 = "Taumaturgia\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+
+    # Terceiro Truque
+    while True:
+        escolha_truque_3 = int(input("Escolha o TERCEIRO truque (deve ser diferente dos anteriores):\n1-Chama Sagrada\n2-Consertar\n3-Orientação\n4-Resistência\n5-Taumaturgia\n"))
+        if escolha_truque_3 == escolha_truque_1 or escolha_truque_3 == escolha_truque_2:
+            print("\n[ERRO] Truque repetido!")
+            continue
+        if escolha_truque_3 == 1: truque_classe_3 = "Chama Sagrada\n"; break
+        elif escolha_truque_3 == 2: truque_classe_3 = "Consertar\n"; break
+        elif escolha_truque_3 == 3: truque_classe_3 = "Orientação\n"; break
+        elif escolha_truque_3 == 4: truque_classe_3 = "Resistência\n"; break
+        elif escolha_truque_3 == 5: truque_classe_3 = "Taumaturgia\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    truques.extend([truque_classe_1, truque_classe_2, truque_classe_3])
+
+    # --- 2 Magias de Nível 1 Preparadas ---
+    print("\nClérigo: Escolha DUAS magias de nível 1 para preparar.")
+    # Primeira Magia
+    while True:
+        escolha_magia_1 = int(input("Escolha a PRIMEIRA magia:\n1-Bênção\n2-Comando\n3-Curar Ferimentos\n4-Escudo da Fé\n5-Infligir Ferimentos\n6-Palavra Curativa\n7-Raio Guiador\n"))
+        
+        if escolha_magia_1 == 1: magia_classe_1 = "Bênção\n"; break
+        elif escolha_magia_1 == 2: magia_classe_1 = "Comando\n"; break
+        elif escolha_magia_1 == 3: magia_classe_1 = "Curar Ferimentos\n"; break
+        elif escolha_magia_1 == 4: magia_classe_1 = "Escudo da Fé\n"; break
+        elif escolha_magia_1 == 5: magia_classe_1 = "Infligir Ferimentos\n"; break
+        elif escolha_magia_1 == 6: magia_classe_1 = "Palavra Curativa\n"; break
+        elif escolha_magia_1 == 7: magia_classe_1 = "Raio Guiador\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+
+    # Segunda Magia
+    while True:
+        escolha_magia_2 = int(input("Escolha a SEGUNDA magia (deve ser diferente da primeira):\n1-Bênção\n2-Comando\n3-Curar Ferimentos\n4-Escudo da Fé\n5-Infligir Ferimentos\n6-Palavra Curativa\n7-Raio Guiador\n"))
+        
+        if escolha_magia_2 == escolha_magia_1:
+            print("\n[ERRO] Você já escolheu essa magia! Escolha uma diferente.")
+            continue
+            
+        if escolha_magia_2 == 1: magia_classe_2 = "Bênção\n"; break
+        elif escolha_magia_2 == 2: magia_classe_2 = "Comando\n"; break
+        elif escolha_magia_2 == 3: magia_classe_2 = "Curar Ferimentos\n"; break
+        elif escolha_magia_2 == 4: magia_classe_2 = "Escudo da Fé\n"; break
+        elif escolha_magia_2 == 5: magia_classe_2 = "Infligir Ferimentos\n"; break
+        elif escolha_magia_2 == 6: magia_classe_2 = "Palavra Curativa\n"; break
+        elif escolha_magia_2 == 7: magia_classe_2 = "Raio Guiador\n"; break
         else: print("\n[ERRO] Opção inválida!")
 
     magias.extend([magia_classe_1, magia_classe_2])
