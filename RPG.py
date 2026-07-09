@@ -15,6 +15,7 @@ ancestralidade = 0
 dominio = 0
 origem = 0
 estilo_luta = 0
+ouro = 0
 
 # Espaços de Magia
 espacos_nivel_1 = 0
@@ -51,6 +52,7 @@ desvantagens = []
 engenhocas = []
 sopros = []
 magias = []
+inventario = []
 
 # Variaveis de Escolha
 escolha_truque = 0
@@ -70,7 +72,9 @@ idioma_extra = 0
 # Escolher nome
 nome = input("Qual o nome e sobrenome do seu personagem?\n")
 
-# Escolher raça
+# --------------
+# ---- Raça ----
+# --------------
 raca = int(input("Qual a raça do seu personagem?\n1-Anão\n2-Elfo\n3-Halfling\n4-Humano\n5-Draconato\n6-Gnomo\n7-Meio-Elfo\n8-Meio-Orc\n9-Tiefling\n"))
 
 # --- CRIAÇÃO ANÃO ---
@@ -232,50 +236,41 @@ if raca == 2:
                 
                 if escolha_idioma == 1:
                     idioma_extra = "Anão\n"
-                    break
                 elif escolha_idioma == 2:
                     idioma_extra = "Abissal\n"
-                    break
                 elif escolha_idioma == 3:
                     idioma_extra = "Celestial\n"
-                    break
                 elif escolha_idioma == 4:
                     idioma_extra = "Dialeto Subterrâneo\n"
-                    break
                 elif escolha_idioma == 5:
                     idioma_extra = "Dracônico\n"
-                    break
                 elif escolha_idioma == 6:
                     idioma_extra = "Gigante\n"
-                    break
                 elif escolha_idioma == 7:
                     idioma_extra = "Gnomo\n"
-                    break
                 elif escolha_idioma == 8:
                     idioma_extra = "Goblin\n"
-                    break
                 elif escolha_idioma == 9:
                     idioma_extra = "Halfling\n"
-                    break
                 elif escolha_idioma == 10:
                     idioma_extra = "Idioma Profundo\n"
-                    break
                 elif escolha_idioma == 11:
                     idioma_extra = "Infernal\n"
-                    break
                 elif escolha_idioma == 12:
                     idioma_extra = "Orc\n"
-                    break
                 elif escolha_idioma == 13:
                     idioma_extra = "Primordial\n"
-                    break
                 elif escolha_idioma == 14:
                     idioma_extra = "Silvestre\n"
-                    break
                 else:
                     print("\n[ERRO] Opção inválida! Escolha um número de 1 a 14.")
-                    
-            idiomas.append(idioma_extra)
+                    continue
+
+            if idioma_extra in idiomas:
+                print(f"\n[ERRO] Você já possui o idioma {idioma_extra.strip()}! Escolha outro.")
+                continue
+            else:                 
+                idiomas.append(idioma_extra)
             break
 
         elif subraca == 2:
@@ -371,53 +366,42 @@ if raca == 4:
         
         if escolha_idioma == 1:
             idioma_extra = "Anão\n"
-            break
         elif escolha_idioma == 2:
             idioma_extra = "Abissal\n"
-            break
         elif escolha_idioma == 3:
             idioma_extra = "Celestial\n"
-            break
         elif escolha_idioma == 4:
             idioma_extra = "Dialeto Subterrâneo\n"
-            break
         elif escolha_idioma == 5:
             idioma_extra = "Dracônico\n"
-            break
         elif escolha_idioma == 6:
             idioma_extra = "Gigante\n"
-            break
         elif escolha_idioma == 7:
             idioma_extra = "Gnomo\n"
-            break
         elif escolha_idioma == 8:
             idioma_extra = "Goblin\n"
-            break
         elif escolha_idioma == 9:
             idioma_extra = "Halfling\n"
-            break
         elif escolha_idioma == 10:
             idioma_extra = "Idioma Profundo\n"
-            break
         elif escolha_idioma == 11:
             idioma_extra = "Infernal\n"
-            break
         elif escolha_idioma == 12:
             idioma_extra = "Orc\n"
-            break
         elif escolha_idioma == 13:
             idioma_extra = "Primordial\n"
-            break
         elif escolha_idioma == 14:
             idioma_extra = "Silvestre\n"
-            break
-        elif escolha_idioma == 15:
-            idioma_extra = "Élfico\n"
-            break
         else:
-            print("\n[ERRO] Opção inválida! Escolha um número de 1 a 15.")
-            
-    idiomas.append(idioma_extra)
+            print("\n[ERRO] Opção inválida! Escolha um número de 1 a 14.")
+            continue
+
+        if idioma_extra in idiomas:
+            print(f"\n[ERRO] Você já possui o idioma {idioma_extra.strip()}! Escolha outro.")
+            continue
+        else:                 
+            idiomas.append(idioma_extra)
+        break
 
 # --- CRIAÇÃO DRACONATO ---
 if raca == 5:
@@ -789,54 +773,46 @@ if raca == 7:
 
     # --- ESCOLHA DO IDIOMA EXTRA ---
     while True:
-        escolha_idioma = int(input("\nMeio-Elfo: Escolha um idioma extra:\n1-Anão\n2-Abissal\n3-Celestial\n4-Dialeto Subterrâneo\n5-Dracônico\n6-Gigante\n7-Gnomo\n8-Goblin\n9-Halfling\n10-Idioma Profundo\n11-Infernal\n12-Orc\n13-Primordial\n14-Silvestre\n"))
+        escolha_idioma = int(input("\nEscolha um idioma extra:\n1-Anão\n2-Abissal\n3-Celestial\n4-Dialeto Subterrâneo\n5-Dracônico\n6-Gigante\n7-Gnomo\n8-Goblin\n9-Halfling\n10-Idioma Profundo\n11-Infernal\n12-Orc\n13-Primordial\n14-Silvestre\n"))
         
         if escolha_idioma == 1:
-            idioma_3 = "Anão\n"
-            break
+            idioma_extra = "Anão\n"
         elif escolha_idioma == 2:
-            idioma_3 = "Abissal\n"
-            break
+            idioma_extra = "Abissal\n"
         elif escolha_idioma == 3:
-            idioma_3 = "Celestial\n"
-            break
+            idioma_extra = "Celestial\n"
         elif escolha_idioma == 4:
-            idioma_3 = "Dialeto Subterrâneo\n"
-            break
+            idioma_extra = "Dialeto Subterrâneo\n"
         elif escolha_idioma == 5:
-            idioma_3 = "Dracônico\n"
-            break
+            idioma_extra = "Dracônico\n"
         elif escolha_idioma == 6:
-            idioma_3 = "Gigante\n"
-            break
+            idioma_extra = "Gigante\n"
         elif escolha_idioma == 7:
-            idioma_3 = "Gnomo\n"
-            break
+            idioma_extra = "Gnomo\n"
         elif escolha_idioma == 8:
-            idioma_3 = "Goblin\n"
-            break
+            idioma_extra = "Goblin\n"
         elif escolha_idioma == 9:
-            idioma_3 = "Halfling\n"
-            break
+            idioma_extra = "Halfling\n"
         elif escolha_idioma == 10:
-            idioma_3 = "Idioma Profundo\n"
-            break
+            idioma_extra = "Idioma Profundo\n"
         elif escolha_idioma == 11:
-            idioma_3 = "Infernal\n"
-            break
+            idioma_extra = "Infernal\n"
         elif escolha_idioma == 12:
-            idioma_3 = "Orc\n"
-            break
+            idioma_extra = "Orc\n"
         elif escolha_idioma == 13:
-            idioma_3 = "Primordial\n"
-            break
+            idioma_extra = "Primordial\n"
         elif escolha_idioma == 14:
-            idioma_3 = "Silvestre\n"
-            break
+            idioma_extra = "Silvestre\n"
         else:
             print("\n[ERRO] Opção inválida! Escolha um número de 1 a 14.")
-            
-    idiomas.append(idioma_3)
+            continue
+
+        if idioma_extra in idiomas:
+            print(f"\n[ERRO] Você já possui o idioma {idioma_extra.strip()}! Escolha outro.")
+            continue
+        else:                 
+            idiomas.append(idioma_extra)
+        break
 
 # --- CRIAÇÃO MEIO-ORC ---
 if raca == 8:
@@ -2265,9 +2241,21 @@ elif classe == 12:
     
     caracteristicas.extend([caracteristica_classe_1, caracteristica_classe_2])
 
-    # O Patrulheiro aprende um idioma do seu Inimigo Predileto
-    idioma_extra = input("\nPatrulheiro: Digite o nome do idioma associado ao seu Inimigo Predileto (ex: Dracônico, Élfico, Abissal): ")
-    idiomas.append(f"{idioma_extra.strip()}\n")
+# --- Idioma do Inimigo Predileto ---
+    print("\nPatrulheiro: Você aprende um idioma relacionado ao seu inimigo predileto.")
+    while True:
+        escolha_idioma = int(input("Escolha o idioma:\n1-Anão\n2-Élfico\n3-Gigante\n4-Goblin\n5-Orc\n6-Dracônico\n7-Infernal\n8-Celestial\n9-Abissal\n10-Silvestre\n"))
+        if escolha_idioma == 1: idiomas.append("Anão\n"); break
+        elif escolha_idioma == 2: idiomas.append("Élfico\n"); break
+        elif escolha_idioma == 3: idiomas.append("Gigante\n"); break
+        elif escolha_idioma == 4: idiomas.append("Goblin\n"); break
+        elif escolha_idioma == 5: idiomas.append("Orc\n"); break
+        elif escolha_idioma == 6: idiomas.append("Dracônico\n"); break
+        elif escolha_idioma == 7: idiomas.append("Infernal\n"); break
+        elif escolha_idioma == 8: idiomas.append("Celestial\n"); break
+        elif escolha_idioma == 9: idiomas.append("Abissal\n"); break
+        elif escolha_idioma == 10: idiomas.append("Silvestre\n"); break
+        else: print("\n[ERRO] Opção inválida!")
 
     # --- 3 Perícias ---
     print("\nPatrulheiro: Você ganha proficiência em TRÊS perícias da lista da sua classe.")
@@ -2317,5 +2305,642 @@ elif classe == 12:
         else: print("\n[ERRO] Opção inválida!")
             
     pericias.extend([pericia_classe_1, pericia_classe_2, pericia_classe_3])
+
+# ==============================================================================
+#                      DISTRIBUIÇÃO DE ATRIBUTOS
+# ==============================================================================
+print("Usaremos o conjunto padrão de atributos do D&D: 15, 14, 13, 12, 10 e 8.")
+
+forca = 0
+destreza = 0
+constituicao = 0
+inteligencia = 0
+sabedoria = 0
+carisma = 0
+
+valores_padrao = [15, 14, 13, 12, 10, 8]
+
+for valor in valores_padrao:
+    while True:
+        # Monta o texto do input dinamicamente usando os \n no seu padrão
+        menu_attr = f"\nOnde você quer colocar o valor [{valor}]?\n"
+        if forca == 0: menu_attr += "1-Força\n"
+        if destreza == 0: menu_attr += "2-Destreza\n"
+        if constituicao == 0: menu_attr += "3-Constituição\n"
+        if inteligencia == 0: menu_attr += "4-Inteligência\n"
+        if sabedoria == 0: menu_attr += "5-Sabedoria\n"
+        if carisma == 0: menu_attr += "6-Carisma\n"
+        
+        escolha_attr = int(input(menu_attr))
+        
+        if escolha_attr == 1 and forca == 0:
+            forca = valor
+            print(f"[SUCESSO] Força recebeu {valor}!")
+            break
+        elif escolha_attr == 2 and destreza == 0:
+            destreza = valor
+            print(f"[SUCESSO] Destreza recebeu {valor}!")
+            break
+        elif escolha_attr == 3 and constituicao == 0:
+            constituicao = valor
+            print(f"[SUCESSO] Constituição recebeu {valor}!")
+            break
+        elif escolha_attr == 4 and inteligencia == 0:
+            inteligencia = valor
+            print(f"[SUCESSO] Inteligência recebeu {valor}!")
+            break
+        elif escolha_attr == 5 and sabedoria == 0:
+            sabedoria = valor
+            print(f"[SUCESSO] Sabedoria recebeu {valor}!")
+            break
+        elif escolha_attr == 6 and carisma == 0:
+            carisma = valor
+            print(f"[SUCESSO] Carisma recebeu {valor}!")
+            break
+        else:
+            print("\n[ERRO] Opção inválida ou atributo já preenchido! Escolha outro número.")
+
+print("\n[SUCESSO] Todos os atributos foram distribuídos!")
+
+# --- ESCOLHA DE ANTECEDENTE ---
+while True:
+    escolha_antecedente = int(input("Qual o antecedente do seu personagem?\n1-Acólito (Religião)\n2-Artesão de Guilda (Comércio e Ofício)\n3-Artista (Apresentações)\n4-Charlatão (Enganação e Falsificação)\n5-Criminoso (Furtividade e Contrabando)\n6-Eremita (Isolamento e Descobertas)\n7-Forasteiro (Sobrevivência e Ermos)\n8-Herói do Povo (Pessoas comuns, grandes feitos)\n9-Marinheiro (Navegação)\n10-Nobre (Privilégios e Alta Sociedade)\n11-Órfão (Sobrevivência nas Ruas)\n12-Sábio (Estudo e Pesquisa)\n13-Soldado (Disciplina Militar)\n"))
+
+    
+    # 1. ACÓLITO
+    if escolha_antecedente == 1:
+        antecedente = "Acólito"
+        pericias.extend(["Intuição (Antecedente)\n", "Religião (Antecedente)\n"])
+        caracteristicas.append("Abrigo do Fiel: Você e seus companheiros aventureiros podem receber cura em templos da sua fé.\n")
+        ouro = ouro + 15
+        print("\nAcólito: Você ganha DOIS idiomas adicionais.")
+        
+        while True:
+            idioma_antecedente_1 = int(input("Escolha o PRIMEIRO idioma:\n1-Anão\n2-Élfico\n3-Gigante\n4-Goblin\n5-Orc\n6-Dracônico\n7-Infernal\n8-Celestial\n"))
+            if idioma_antecedente_1 == 1:  
+                if "Anão\n" in idiomas:
+                    print("\n[ERRO] Você já possui esse idioma! Escolha outro.")
+                    continue
+                else:
+                    idiomas.append("Anão\n")
+                    break
+            if idioma_antecedente_1 == 2:
+                if "Élfico\n" in idiomas:
+                    print("\n[ERRO] Você já possui esse idioma! Escolha outro.")
+                    continue
+                else:
+                    idiomas.append("Anão\n")
+                    break
+    
+            if idioma_antecedente_1 == 3:
+                if "Gigante\n" in idiomas:
+                    print("\n[ERRO] Você já possui esse idioma! Escolha outro.")
+                    continue
+                else:
+                    idiomas.append("Gigante\n")
+                    break
+
+            if idioma_antecedente_1 == 4:
+                if "Goblin\n" in idiomas:
+                    print("\n[ERRO] Você já possui esse idioma! Escolha outro.")
+                    continue
+                else:
+                    idiomas.append("Goblin\n")
+                    break             
+            if idioma_antecedente_1 == 5: 
+                if "Orc\n" in idiomas:
+                    print("\n[ERRO] Você já possui esse idioma! Escolha outro.")
+                    continue
+                else:
+                    idiomas.append("Orc\n")
+                    break
+            
+            if idioma_antecedente_1 == 6: 
+                if "Dracônico\n" in idiomas:
+                    print("\n[ERRO] Você já possui esse idioma! Escolha outro.")
+                    continue
+                else:
+                    idiomas.append("Dracônico\n")
+                    break
+            
+            if idioma_antecedente_1 == 7: 
+                if "Infernal\n" in idiomas:
+                    print("\n[ERRO] Você já possui esse idioma! Escolha outro.")
+                    continue
+                else:
+                    idiomas.append("Infernal\n")
+                    break
+            
+            if idioma_antecedente_1 == 8: 
+                if "Celestial\n" in idiomas:
+                    print("\n[ERRO] Você já possui esse idioma! Escolha outro.")
+                    continue
+                else:
+                    idiomas.append("Celestial\n")
+                    break
+            
+            else: 
+                print("\n[ERRO] Opção inválida!")
+            
+        while True:
+            idioma_antecedente_2 = int(input("Escolha o SEGUNDO idioma:\n1-Anão\n2-Élfico\n3-Gigante\n4-Goblin\n5-Orc\n6-Dracônico\n7-Infernal\n8-Celestial\n"))
+            if idioma_antecedente_2 == idioma_antecedente_1: print("\n[ERRO] Idioma repetido!"); continue
+            if idioma_antecedente_2 == 1: idiomas.append("Anão\n"); break
+            elif idioma_antecedente_2 == 2: idiomas.append("Élfico\n"); break
+            elif idioma_antecedente_2 == 3: idiomas.append("Gigante\n"); break
+            elif idioma_antecedente_2 == 4: idiomas.append("Goblin\n"); break
+            elif idioma_antecedente_2 == 5: idiomas.append("Orc\n"); break
+            elif idioma_antecedente_2 == 6: idiomas.append("Dracônico\n"); break
+            elif idioma_antecedente_2 == 7: idiomas.append("Infernal\n"); break
+            elif idioma_antecedente_2 == 8: idiomas.append("Celestial\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+        break
+        
+    # 2. ARTESÃO DE GUILDA
+    elif escolha_antecedente == 2:
+        antecedente = "Artesão de Guilda"
+        pericias.extend(["Intuição (Antecedente)\n", "Persuasão (Antecedente)\n"])
+        caracteristicas.append("Membro de Guilda: Membros da sua guilda lhe fornecerão alojamento e comida.\n")
+        ouro = ouro + 15
+        
+        while True:
+            ferramenta_antecedente = int(input("\nArtesão: Escolha uma Ferramenta de Artesão:\n1-Ferreiro\n2-Carpinteiro\n3-Cervejeiro\n4-Alquimista\n5-Pedreiro\n"))
+            if ferramenta_antecedente == 1: proficiencias.append("Ferramentas de Ferreiro (Antecedente)\n"); break
+            elif ferramenta_antecedente == 2: proficiencias.append("Ferramentas de Carpinteiro (Antecedente)\n"); break
+            elif ferramenta_antecedente == 3: proficiencias.append("Ferramentas de Cervejeiro (Antecedente)\n"); break
+            elif ferramenta_antecedente == 4: proficiencias.append("Suprimentos de Alquimista (Antecedente)\n"); break
+            elif ferramenta_antecedente == 5: proficiencias.append("Ferramentas de Pedreiro (Antecedente)\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+            
+        while True:
+            idioma_antecedente_1 = int(input("Escolha UM idioma extra:\n1-Anão\n2-Élfico\n3-Gigante\n4-Goblin\n5-Orc\n6-Dracônico\n"))
+            if idioma_antecedente_1 == 1: idiomas.append("Anão\n"); break
+            elif idioma_antecedente_1 == 2: idiomas.append("Élfico\n"); break
+            elif idioma_antecedente_1 == 3: idiomas.append("Gigante\n"); break
+            elif idioma_antecedente_1 == 4: idiomas.append("Goblin\n"); break
+            elif idioma_antecedente_1 == 5: idiomas.append("Orc\n"); break
+            elif idioma_antecedente_1 == 6: idiomas.append("Dracônico\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+        break
+        
+    # 3. ARTISTA
+    elif escolha_antecedente == 3:
+        antecedente = "Artista"
+        pericias.extend(["Acrobacia (Antecedente)\n", "Atuação (Antecedente)\n"])
+        proficiencias.append("Kit de Disfarce (Antecedente)\n")
+        caracteristicas.append("Por Demanda Popular: Você sempre encontra um lugar para se apresentar em troca de comida.\n")
+        ouro = ouro + 15
+        
+        while True:
+            instrumento_antecedente = int(input("\nArtista: Escolha um Instrumento Musical:\n1-Alaúde\n2-Flauta\n3-Lira\n4-Tambor\n5-Trombeta\n"))
+            if instrumento_antecedente == 1: proficiencias.append("Alaúde (Antecedente)\n"); break
+            elif instrumento_antecedente == 2: proficiencias.append("Flauta (Antecedente)\n"); break
+            elif instrumento_antecedente == 3: proficiencias.append("Lira (Antecedente)\n"); break
+            elif instrumento_antecedente == 4: proficiencias.append("Tambor (Antecedente)\n"); break
+            elif instrumento_antecedente == 5: proficiencias.append("Trombeta (Antecedente)\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+        break
+        
+    # 4. CHARLATÃO
+    elif escolha_antecedente == 4:
+        antecedente = "Charlatão"
+        pericias.extend(["Enganação (Antecedente)\n", "Prestidigitação (Antecedente)\n"])
+        proficiencias.extend(["Kit de Disfarce (Antecedente)\n", "Kit de Falsificação (Antecedente)\n"])
+        caracteristicas.append("Identidade Falsa: Você criou uma segunda identidade com documentação e disfarces.\n")
+        ouro = ouro + 15
+        break
+
+    # 5. CRIMINOSO
+    elif escolha_antecedente == 5:
+        antecedente = "Criminoso"
+        pericias.extend(["Enganação (Antecedente)\n", "Furtividade (Antecedente)\n"])
+        proficiencias.append("Ferramentas de Ladrão (Antecedente)\n")
+        caracteristicas.append("Contato Criminal: Você tem um contato confiável em uma rede de criminosos.\n")
+        ouro = ouro + 15
+        
+        while True:
+            jogo_antecedente = int(input("\nCriminoso: Escolha um tipo de jogo:\n1-Baralho de Cartas\n2-Dados de Osso\n3-Xadrez do Dragão\n"))
+            if jogo_antecedente == 1: proficiencias.append("Baralho de Cartas (Antecedente)\n"); break
+            elif jogo_antecedente == 2: proficiencias.append("Dados de Osso (Antecedente)\n"); break
+            elif jogo_antecedente == 3: proficiencias.append("Xadrez do Dragão (Antecedente)\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+        break
+        
+    # 6. EREMITA
+    elif escolha_antecedente == 6:
+        antecedente = "Eremita"
+        pericias.extend(["Medicina (Antecedente)\n", "Religião (Antecedente)\n"])
+        proficiencias.append("Kit de Herborismo (Antecedente)\n")
+        caracteristicas.append("Descoberta: O seu isolamento o ajudou a revelar uma descoberta grande e única.\n")
+        ouro = ouro + 5
+        
+        while True:
+            idioma_antecedente_1 = int(input("\nEremita: Escolha UM idioma extra:\n1-Anão\n2-Élfico\n3-Gigante\n4-Goblin\n5-Orc\n6-Celestial\n7-Infernal\n"))
+            if idioma_antecedente_1 == 1: idiomas.append("Anão\n"); break
+            elif idioma_antecedente_1 == 2: idiomas.append("Élfico\n"); break
+            elif idioma_antecedente_1 == 3: idiomas.append("Gigante\n"); break
+            elif idioma_antecedente_1 == 4: idiomas.append("Goblin\n"); break
+            elif idioma_antecedente_1 == 5: idiomas.append("Orc\n"); break
+            elif idioma_antecedente_1 == 6: idiomas.append("Celestial\n"); break
+            elif idioma_antecedente_1 == 7: idiomas.append("Infernal\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+        break
+
+    # 7. FORASTEIRO
+    elif escolha_antecedente == 7:
+        antecedente = "Forasteiro"
+        pericias.extend(["Atletismo (Antecedente)\n", "Sobrevivência (Antecedente)\n"])
+        caracteristicas.append("Andarilho: Você tem excelente memória para mapas e pode encontrar comida na natureza.\n")
+        ouro = ouro + 10
+        
+        while True:
+            instrumento_antecedente = int(input("\nForasteiro: Escolha um Instrumento Musical:\n1-Alaúde\n2-Flauta\n3-Lira\n4-Tambor\n5-Trombeta\n"))
+            if instrumento_antecedente == 1: proficiencias.append("Alaúde (Antecedente)\n"); break
+            elif instrumento_antecedente == 2: proficiencias.append("Flauta (Antecedente)\n"); break
+            elif instrumento_antecedente == 3: proficiencias.append("Lira (Antecedente)\n"); break
+            elif instrumento_antecedente == 4: proficiencias.append("Tambor (Antecedente)\n"); break
+            elif instrumento_antecedente == 5: proficiencias.append("Trombeta (Antecedente)\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+            
+        while True:
+            idioma_antecedente_1 = int(input("Escolha UM idioma extra:\n1-Anão\n2-Élfico\n3-Gigante\n4-Goblin\n5-Orc\n6-Silvestre\n"))
+            if idioma_antecedente_1 == 1: idiomas.append("Anão\n"); break
+            elif idioma_antecedente_1 == 2: idiomas.append("Élfico\n"); break
+            elif idioma_antecedente_1 == 3: idiomas.append("Gigante\n"); break
+            elif idioma_antecedente_1 == 4: idiomas.append("Goblin\n"); break
+            elif idioma_antecedente_1 == 5: idiomas.append("Orc\n"); break
+            elif idioma_antecedente_1 == 6: idiomas.append("Silvestre\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+        break
+
+    # 8. HERÓI DO POVO
+    elif escolha_antecedente == 8:
+        antecedente = "Herói do Povo"
+        pericias.extend(["Lidar com Animais (Antecedente)\n", "Sobrevivência (Antecedente)\n"])
+        proficiencias.append("Veículos Terrestres (Antecedente)\n")
+        caracteristicas.append("Hospitalidade Rústica: Você pode encontrar um lugar para se esconder entre os plebeus.\n")
+        ouro = ouro + 10
+        
+        while True:
+            ferramenta_antecedente = int(input("\nHerói do Povo: Escolha uma Ferramenta de Artesão:\n1-Ferreiro\n2-Carpinteiro\n3-Cervejeiro\n4-Pedreiro\n"))
+            if ferramenta_antecedente == 1: proficiencias.append("Ferramentas de Ferreiro (Antecedente)\n"); break
+            elif ferramenta_antecedente == 2: proficiencias.append("Ferramentas de Carpinteiro (Antecedente)\n"); break
+            elif ferramenta_antecedente == 3: proficiencias.append("Ferramentas de Cervejeiro (Antecedente)\n"); break
+            elif ferramenta_antecedente == 4: proficiencias.append("Ferramentas de Pedreiro (Antecedente)\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+        break
+
+    # 9. MARINHEIRO
+    elif escolha_antecedente == 9:
+        antecedente = "Marinheiro"
+        pericias.extend(["Atletismo (Antecedente)\n", "Percepção (Antecedente)\n"])
+        proficiencias.extend(["Ferramentas de Navegador (Antecedente)\n", "Veículos Aquáticos (Antecedente)\n"])
+        caracteristicas.append("Passagem de Navio: Você consegue passagem gratuita em navios em troca de serviços.\n")
+        ouro = ouro + 10
+        break
+
+    # 10. NOBRE
+    elif escolha_antecedente == 10:
+        antecedente = "Nobre"
+        pericias.extend(["História (Antecedente)\n", "Persuasão (Antecedente)\n"])
+        caracteristicas.append("Posição de Privilégio: Você é bem-vindo na alta sociedade.\n")
+        ouro = ouro + 25
+        
+        while True:
+            jogo_antecedente = int(input("\nNobre: Escolha um tipo de jogo:\n1-Baralho de Cartas\n2-Dados de Osso\n3-Xadrez do Dragão\n"))
+            if jogo_antecedente == 1: proficiencias.append("Baralho de Cartas (Antecedente)\n"); break
+            elif jogo_antecedente == 2: proficiencias.append("Dados de Osso (Antecedente)\n"); break
+            elif jogo_antecedente == 3: proficiencias.append("Xadrez do Dragão (Antecedente)\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+            
+        while True:
+            idioma_antecedente_1 = int(input("Escolha UM idioma extra:\n1-Anão\n2-Élfico\n3-Gigante\n4-Goblin\n5-Orc\n6-Dracônico\n"))
+            if idioma_antecedente_1 == 1: idiomas.append("Anão\n"); break
+            elif idioma_antecedente_1 == 2: idiomas.append("Élfico\n"); break
+            elif idioma_antecedente_1 == 3: idiomas.append("Gigante\n"); break
+            elif idioma_antecedente_1 == 4: idiomas.append("Goblin\n"); break
+            elif idioma_antecedente_1 == 5: idiomas.append("Orc\n"); break
+            elif idioma_antecedente_1 == 6: idiomas.append("Dracônico\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+        break
+        
+    # 11. ÓRFÃO
+    elif escolha_antecedente == 11:
+        antecedente = "Órfão"
+        pericias.extend(["Prestidigitação (Antecedente)\n", "Furtividade (Antecedente)\n"])
+        proficiencias.extend(["Kit de Disfarce (Antecedente)\n", "Ferramentas de Ladrão (Antecedente)\n"])
+        caracteristicas.append("Segredos da Cidade: Você conhece caminhos pela cidade, movendo-se o dobro da velocidade.\n")
+        ouro = ouro + 10
+        break
+
+    # 12. SÁBIO
+    elif escolha_antecedente == 12:
+        antecedente = "Sábio"
+        pericias.extend(["Arcanismo (Antecedente)\n", "História (Antecedente)\n"])
+        caracteristicas.append("Pesquisador: Você geralmente sabe onde e com quem pode obter uma informação.\n")
+        ouro = ouro + 10
+        print("\nSábio: Você ganha DOIS idiomas adicionais.")
+        
+        while True:
+            idioma_antecedente_1 = int(input("Escolha o PRIMEIRO idioma:\n1-Anão\n2-Élfico\n3-Gigante\n4-Goblin\n5-Orc\n6-Dracônico\n7-Infernal\n8-Celestial\n"))
+            if idioma_antecedente_1 == 1: idiomas.append("Anão\n"); break
+            elif idioma_antecedente_1 == 2: idiomas.append("Élfico\n"); break
+            elif idioma_antecedente_1 == 3: idiomas.append("Gigante\n"); break
+            elif idioma_antecedente_1 == 4: idiomas.append("Goblin\n"); break
+            elif idioma_antecedente_1 == 5: idiomas.append("Orc\n"); break
+            elif idioma_antecedente_1 == 6: idiomas.append("Dracônico\n"); break
+            elif idioma_antecedente_1 == 7: idiomas.append("Infernal\n"); break
+            elif idioma_antecedente_1 == 8: idiomas.append("Celestial\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+            
+        while True:
+            idioma_antecedente_2 = int(input("Escolha o SEGUNDO idioma:\n1-Anão\n2-Élfico\n3-Gigante\n4-Goblin\n5-Orc\n6-Dracônico\n7-Infernal\n8-Celestial\n"))
+            if idioma_antecedente_2 == idioma_antecedente_1: print("\n[ERRO] Idioma repetido!"); continue
+            if idioma_antecedente_2 == 1: idiomas.append("Anão\n"); break
+            elif idioma_antecedente_2 == 2: idiomas.append("Élfico\n"); break
+            elif idioma_antecedente_2 == 3: idiomas.append("Gigante\n"); break
+            elif idioma_antecedente_2 == 4: idiomas.append("Goblin\n"); break
+            elif idioma_antecedente_2 == 5: idiomas.append("Orc\n"); break
+            elif idioma_antecedente_2 == 6: idiomas.append("Dracônico\n"); break
+            elif idioma_antecedente_2 == 7: idiomas.append("Infernal\n"); break
+            elif idioma_antecedente_2 == 8: idiomas.append("Celestial\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+        break
+
+    # 13. SOLDADO
+    elif escolha_antecedente == 13:
+        antecedente = "Soldado"
+        pericias.extend(["Atletismo (Antecedente)\n", "Intimidação (Antecedente)\n"])
+        proficiencias.append("Veículos Terrestres (Antecedente)\n")
+        caracteristicas.append("Patente Militar: Soldados leais reconhecem sua autoridade.\n")
+        ouro = ouro + 10
+        
+        while True:
+            jogo_antecedente = int(input("\nSoldado: Escolha um tipo de jogo:\n1-Baralho de Cartas\n2-Dados de Osso\n3-Xadrez do Dragão\n"))
+            if jogo_antecedente == 1: proficiencias.append("Baralho de Cartas (Antecedente)\n"); break
+            elif jogo_antecedente == 2: proficiencias.append("Dados de Osso (Antecedente)\n"); break
+            elif jogo_antecedente == 3: proficiencias.append("Xadrez do Dragão (Antecedente)\n"); break
+            else: print("\n[ERRO] Opção inválida!")
+        break
+        
+    else:
+        print("\n[ERRO] Opção inválida! Digite um número de 1 a 13.")
+
+# --- BÔNUS DE EQUIPAMENTO INICIAL ---
+#ouro = ouro + 100
+
+while True:
+    escolha_loja = int(input(f"\n--- SEU OURO: {ouro} PO ---\nO que você deseja acessar?\n1-Armas (Corpo-a-corpo e Distância)\n2-Armaduras e Escudos\n3-Equipamentos de Aventura (Poções, cordas, etc)\n4-Sair da loja e seguir para a Ficha Final\n"))
+    
+    # --- 1. ARMAS ---
+    if escolha_loja == 1:
+        while True:
+            esc_arma = int(input(f"\n[ARMAS] Ouro atual: {ouro} PO\nEscolha uma arma para comprar:\n1-Adaga (2 PO)\n2-Cajado / Bordão (2 PO)\n3-Espada Curta (10 PO)\n4-Machado de Batalha (10 PO)\n5-Espada Longa (15 PO)\n6-Espada Grande / Montante (50 PO)\n7-Arco Curto (25 PO)\n8-Besta Leve (25 PO)\n9-Arco Longo (50 PO)\n10-Voltar ao menu anterior\n"))
+            
+            if esc_arma == 1:
+                if ouro >= 2:
+                    ouro = ouro - 2
+                    inventario.append("Adaga\n")
+                    print("\n[SUCESSO] Adaga adicionada ao inventário!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_arma == 2:
+                if ouro >= 2:
+                    ouro = ouro - 2
+                    inventario.append("Cajado / Bordão\n")
+                    print("\n[SUCESSO] Cajado / Bordão adicionado!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_arma == 3:
+                if ouro >= 10:
+                    ouro = ouro - 10
+                    inventario.append("Espada Curta\n")
+                    print("\n[SUCESSO] Espada Curta adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_arma == 4:
+                if ouro >= 10:
+                    ouro = ouro - 10
+                    inventario.append("Machado de Batalha\n")
+                    print("\n[SUCESSO] Machado de Batalha adicionado!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_arma == 5:
+                if ouro >= 15:
+                    ouro = ouro - 15
+                    inventario.append("Espada Longa\n")
+                    print("\n[SUCESSO] Espada Longa adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_arma == 6:
+                if ouro >= 50:
+                    ouro = ouro - 50
+                    inventario.append("Espada Grande / Montante\n")
+                    print("\n[SUCESSO] Espada Grande / Montante adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_arma == 7:
+                if ouro >= 25:
+                    ouro = ouro - 25
+                    inventario.append("Arco Curto\n")
+                    print("\n[SUCESSO] Arco Curto adicionado!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_arma == 8:
+                if ouro >= 25:
+                    ouro = ouro - 25
+                    inventario.append("Besta Leve\n")
+                    print("\n[SUCESSO] Besta Leve adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_arma == 9:
+                if ouro >= 50:
+                    ouro = ouro - 50
+                    inventario.append("Arco Longo\n")
+                    print("\n[SUCESSO] Arco Longo adicionado!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_arma == 10:
+                break
+            else:
+                print("\n[ERRO] Opção inválida!")
+                
+    # --- 2. ARMADURAS ---
+    elif escolha_loja == 2:
+        while True:
+            esc_armadura = int(input(f"\n[ARMADURAS] Ouro atual: {ouro} PO\nEscolha uma armadura para comprar:\n1-Armadura Acolchoada [Leve] (5 PO)\n2-Armadura de Couro [Leve] (10 PO)\n3-Gibão de Peles [Média] (12 PO)\n4-Camisa de Cota de Malha [Média] (50 PO)\n5-Cota de Anéis [Pesada] (30 PO)\n6-Cota de Malha [Pesada] (75 PO)\n7-Escudo (10 PO)\n8-Voltar ao menu anterior\n"))
+            
+            if esc_armadura == 1:
+                if ouro >= 5:
+                    ouro = ouro - 5
+                    inventario.append("Armadura Acolchoada\n")
+                    print("\n[SUCESSO] Armadura Acolchoada adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_armadura == 2:
+                if ouro >= 10:
+                    ouro = ouro - 10
+                    inventario.append("Armadura de Couro\n")
+                    print("\n[SUCESSO] Armadura de Couro adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_armadura == 3:
+                if ouro >= 12:
+                    ouro = ouro - 12
+                    inventario.append("Gibão de Peles\n")
+                    print("\n[SUCESSO] Gibão de Peles adicionado!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_armadura == 4:
+                if ouro >= 50:
+                    ouro = ouro - 50
+                    inventario.append("Camisa de Cota de Malha\n")
+                    print("\n[SUCESSO] Camisa de Cota de Malha adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_armadura == 5:
+                if ouro >= 30:
+                    ouro = ouro - 30
+                    inventario.append("Cota de Anéis\n")
+                    print("\n[SUCESSO] Cota de Anéis adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_armadura == 6:
+                if ouro >= 75:
+                    ouro = ouro - 75
+                    inventario.append("Cota de Malha\n")
+                    print("\n[SUCESSO] Cota de Malha adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_armadura == 7:
+                if ouro >= 10:
+                    ouro = ouro - 10
+                    inventario.append("Escudo\n")
+                    print("\n[SUCESSO] Escudo adicionado!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_armadura == 8:
+                break
+            else:
+                print("\n[ERRO] Opção inválida!")
+                
+    # --- 3. EQUIPAMENTOS GERAIS ---
+    elif escolha_loja == 3:
+        while True:
+            esc_equip = int(input(f"\n[EQUIPAMENTOS DE AVENTURA] Ouro atual: {ouro} PO\nEscolha um equipamento para comprar:\n1-Mochila (2 PO)\n2-Saco de Dormir (1 PO)\n3-Corda de Cânhamo [15m] (1 PO)\n4-Tocha [1 unidade] (1 PO)\n5-Rações [1 dia] (1 PO)\n6-Cantil (2 PO)\n7-Poção de Cura (50 PO)\n8-Foco Arcano / Símbolo Sagrado (5 PO)\n9-Voltar ao menu anterior\n"))
+            
+            if esc_equip == 1:
+                if ouro >= 2:
+                    ouro = ouro - 2
+                    inventario.append("Mochila\n")
+                    print("\n[SUCESSO] Mochila adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_equip == 2:
+                if ouro >= 1:
+                    ouro = ouro - 1
+                    inventario.append("Saco de Dormir\n")
+                    print("\n[SUCESSO] Saco de Dormir adicionado!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_equip == 3:
+                if ouro >= 1:
+                    ouro = ouro - 1
+                    inventario.append("Corda de Cânhamo (15m)\n")
+                    print("\n[SUCESSO] Corda de Cânhamo adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_equip == 4:
+                if ouro >= 1:
+                    ouro = ouro - 1
+                    inventario.append("Tocha\n")
+                    print("\n[SUCESSO] Tocha adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_equip == 5:
+                if ouro >= 1:
+                    ouro = ouro - 1
+                    inventario.append("Rações (1 dia)\n")
+                    print("\n[SUCESSO] Rações adicionadas!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_equip == 6:
+                if ouro >= 2:
+                    ouro = ouro - 2
+                    inventario.append("Cantil\n")
+                    print("\n[SUCESSO] Cantil adicionado!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_equip == 7:
+                if ouro >= 50:
+                    ouro = ouro - 50
+                    inventario.append("Poção de Cura\n")
+                    print("\n[SUCESSO] Poção de Cura adicionada!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_equip == 8:
+                if ouro >= 5:
+                    ouro = ouro - 5
+                    inventario.append("Foco Arcano / Símbolo Sagrado\n")
+                    print("\n[SUCESSO] Foco Arcano / Símbolo Sagrado adicionado!")
+                else: print("\n[ERRO] Ouro insuficiente!")
+            elif esc_equip == 9:
+                break
+            else:
+                print("\n[ERRO] Opção inválida!")
+                
+    # --- 4. SAIR DA LOJA ---
+    elif escolha_loja == 4:
+        print("\nSaindo da loja e empacotando seus itens...")
+        break
+        
+    else:
+        print("\n[ERRO] Opção inválida! Escolha de 1 a 4.")
+
+# ==============================================================================
+#                      IMPRESSÃO DA FICHA FINAL
+# ==============================================================================
+
+print("\n\n" + "="*60)
+print("                  FICHA DE PERSONAGEM OFICIAL")
+print("="*60)
+
+# Informações Básicas
+print(f"NOME: {nome}")
+# Caso sua variável de classe seja apenas um número, você pode imprimir apenas a raça e o antecedente, 
+# ou garantir que criou uma variável string com o nome da classe escolhida!
+print(f"RAÇA: {raca} | CLASSE: {classe} | ANTECEDENTE: {antecedente}")
+print(f"PONTOS DE VIDA MÁXIMO: {vida_max}")
+print(f"OURO RESTANTE: {ouro} PO")
+print("-" * 60)
+
+# Atributos (Ajuste os nomes das variáveis se precisar)
+print("\n[ ATRIBUTOS ]")
+print(f"FOR: {forca} | DES: {destreza} | CON: {constituicao} | INT: {inteligencia} | SAB: {sabedoria} | CAR: {carisma}")
+
+# Inventário
+print("\n[ INVENTÁRIO ]")
+if len(inventario) > 0:
+    for item in inventario:
+        print(f"- {item.strip()}")
+else:
+    print("- Inventário vazio.")
+
+# Perícias
+print("\n[ PERÍCIAS ]")
+for pericia in pericias:
+    print(f"- {pericia.strip()}")
+
+# Proficiências (Armas, Armaduras, Ferramentas)
+print("\n[ PROFICIÊNCIAS ]")
+for proficiencia in proficiencias:
+    print(f"- {proficiencia.strip()}")
+
+# Idiomas
+print("\n[ IDIOMAS ]")
+for idioma in idiomas:
+    print(f"- {idioma.strip()}")
+
+# Características (Habilidades de Classe e Antecedente)
+print("\n[ CARACTERÍSTICAS & HABILIDADES ]")
+for caracteristica in caracteristicas:
+    print(f"- {caracteristica.strip()}")
+
+# Magias e Truques (Só imprime se o personagem tiver alguma coisa)
+if len(truques) > 0 or len(magias) > 0:
+    print("\n[ MAGIA ]")
+    if espacos_nivel_1 > 0:
+        print(f"Espaços de Magia (Nível 1): {espacos_nivel_1}")
+        
+    if len(truques) > 0:
+        print("\nTruques Conhecidos:")
+        for truque in truques:
+            print(f"  * {truque.strip()}")
+            
+    if len(magias) > 0:
+        print("\nMagias (Nível 1):")
+        for magia in magias:
+            print(f"  * {magia.strip()}")
+
+print("\n" + "="*60)
+print("        PARABÉNS! SEU PERSONAGEM ESTÁ PRONTO PARA A AVENTURA!")
+print("="*60 + "\n")
 
 input("\nClique enter para sair...")
