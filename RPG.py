@@ -1,0 +1,1145 @@
+# Variáveis do jogador
+nome = " "
+raca = 0
+subraca = 0
+classe = 0
+nivel = 1
+deslocamento = 0.0
+tamanho_dado_vida = 0
+quantia_dado_por_nivel = 1
+vida_max = 0
+visao_no_escuro = False
+visao_no_escuro_distancia = 0.0
+pacto = 0
+ancestralidade = 0
+
+# Espaços de Magia
+espacos_nivel_1 = 0
+espacos_nivel_2 = 0
+espacos_nivel_3 = 0
+espacos_nivel_4 = 0
+espacos_nivel_5 = 0
+
+# Atributos
+forca = 0
+destreza = 0
+constituicao = 0
+inteligencia = 0
+sabedoria = 0
+carisma = 0
+
+# Modificadores
+mod_forca = 0
+mod_destreza = 0
+mod_constituicao = 0
+mod_inteligencia = 0
+mod_sabedoria = 0
+mod_carisma = 0
+
+# Listas
+idiomas = []
+caracteristicas = []
+proficiencias = []
+vantagens = []
+resistencias = []
+pericias = []
+truques = []
+desvantagens = []
+engenhocas = []
+sopros = []
+magias = []
+
+# Variaveis de Escolha
+escolha_truque = 0
+escolha_idioma = 0
+escolha_pericia_3 = 0
+escolha_instrumento = 0
+escolha_magia = 0
+escolha_patrono = 0
+
+# Outras variaveis
+ferramenta_artesao = 0
+idioma_extra = 0
+
+# Escolher nome
+nome = input("Qual o nome e sobrenome do seu personagem?\n")
+
+# Escolher raça
+raca = int(input("Qual a raça do seu personagem?\n1-Anão\n2-Elfo\n3-Halfling\n4-Humano\n5-Draconato\n6-Gnomo\n7-Meio-Elfo\n8-Meio-Orc\n9-Tiefling\n"))
+
+# --- CRIAÇÃO ANÃO ---
+if raca == 1:
+    constituicao = constituicao + 2
+    deslocamento = 7.5
+    
+    visao_no_escuro = True
+    caracteristica_1 = "Visão no Escuro: Enxerga na penumbra a até 18m como luz plena, e no escuro como penumbra (tons de cinza)\n"
+    caracteristicas.append(caracteristica_1) 
+    visao_no_escuro_distancia = 18.0
+    
+    vantagem_1 = "Vantagem em testes de resistência contra venenos\n"
+    vantagens.append(vantagem_1)
+    
+    resistencia_1 = "Resistência contra dano de veneno\n"
+    resistencias.append(resistencia_1)
+    
+    proficiencia_1 = "Proficiência com machados de batalha\n"
+    proficiencia_2 = "Proficiência com machadinhas\n"
+    proficiencia_3 = "Proficiência com martelos leves\n"
+    proficiencia_4 = "Proficiência com martelos de guerra\n"
+    proficiencias.extend([proficiencia_1, proficiencia_2, proficiencia_3, proficiencia_4])
+    
+    while True:
+        ferramenta_artesao = int(input("\nEscolha uma ferramenta de artesão para ter proficiência:\n1-Ferramentas de Ferreiro\n2-Suprimentos de Cervejeiro\n3-Ferramentas de Pedreiro\n"))
+
+        if ferramenta_artesao == 1:
+            proficiencia_5 = "Proficiência com Ferramentas de Ferreiro\n"
+            break 
+        elif ferramenta_artesao == 2:
+            proficiencia_5 = "Proficiência com Suprimentos de Cervejeiro\n"
+            break 
+        elif ferramenta_artesao == 3:
+            proficiencia_5 = "Proficiência com Ferramentas de Pedreiro\n"
+            break 
+        else:
+            print("\n[ERRO] Opção inválida! Por favor, digite 1, 2 ou 3.\n")
+            
+    proficiencias.append(proficiencia_5)
+    
+    idioma_1 = "Comum\n"
+    idioma_2 = "Anão\n"
+    idiomas.extend([idioma_1, idioma_2])
+
+    while True:
+        subraca = int(input("\nQual a sua Sub-raça?\n1-Anão da Colina\n2-Anão da Montanha\n"))
+
+        if subraca == 1:
+            sabedoria = sabedoria + 1
+            vida_max = vida_max + nivel
+            break
+            
+        elif subraca == 2:
+            forca = forca + 2
+            proficiencia_6 = "Proficiência em armaduras leves\n"
+            proficiencia_7 = "Proficiência em armaduras médias\n"
+            proficiencias.extend([proficiencia_6, proficiencia_7])
+            break
+            
+        else:
+            print("\n[ERRO] Opção inválida! Por favor, digite 1 ou 2.\n")
+
+# --- CRIAÇÃO ELFO ---
+if raca == 2:
+    destreza = destreza + 2 
+    deslocamento = 9.0 
+
+    visao_no_escuro = True 
+    caracteristica_1 = "Visão no Escuro: Enxerga na penumbra a até 18m como luz plena, e no escuro como penumbra (tons de cinza)\n"
+    caracteristicas.append(caracteristica_1)
+    visao_no_escuro_distancia = 18.0
+
+    pericia_1 = "Percepção"
+    pericias.append(pericia_1)
+
+    vantagem_1 = "Vantagem em teste de resistência para resistir a ser enfeitiçado\n"
+    vantagens.append(vantagem_1)
+
+    caracteristica_2 = "Magias não podem colocá-lo para dormir\n"
+    caracteristicas.append(caracteristica_2)
+
+    caracteristica_3 = "Ao invés de dormir, Elfos meditam, permanecendo semiconsciente durante 4 horas, conta como descanso longo\n"
+    caracteristicas.append(caracteristica_3)
+
+    idioma_1 = "Comum\n"
+    idioma_2 = "Élfico\n"
+    idiomas.extend([idioma_1, idioma_2]) 
+
+    while True:
+        subraca = int(input("\nQual a sua Sub-raça?\n1-Alto Elfo\n2-Elfo da Floresta\n3-Elfo Negro\n"))
+
+        if subraca == 1:
+            inteligencia = inteligencia + 1 
+            proficiencia_1 = "Proficiência com espadas longas\n"
+            proficiencia_2 = "Proficiência com espadas curtas\n"
+            proficiencia_3 = "Proficiência com arcos longos\n"
+            proficiencia_4 = "Proficiência com arcos curtos\n"
+            proficiencias.extend([proficiencia_1, proficiencia_2, proficiencia_3, proficiencia_4]) 
+
+            while True:
+                escolha_truque = int(input("\nAlto Elfo: Escolha um truque de Mago:\n1-Amizade\n2-Ataque Certeiro\n3-Consertar\n4-Espirro Ácido\n5-Globos de Luz\n6-Ilusão Menor\n7-Luz\n8-Mãos Mágicas\n9-Mensagem\n10-Prestidigitação\n11-Proteção contra Lâminas\n12-Raio de Fogo\n13-Raio de Gelo\n14-Rajada de Veneno\n15-Toque Arrepiante\n16-Toque Chocante\n"))
+                
+                if escolha_truque == 1:
+                    truque_1 = "Amizade"
+                    break
+                elif escolha_truque == 2:
+                    truque_1 = "Ataque Certeiro"
+                    break
+                elif escolha_truque == 3:
+                    truque_1 = "Consertar"
+                    break
+                elif escolha_truque == 4:
+                    truque_1 = "Espirro Ácido"
+                    break
+                elif escolha_truque == 5:
+                    truque_1 = "Globos de Luz"
+                    break
+                elif escolha_truque == 6:
+                    truque_1 = "Ilusão Menor"
+                    break
+                elif escolha_truque == 7:
+                    truque_1 = "Luz"
+                    break
+                elif escolha_truque == 8:
+                    truque_1 = "Mãos Mágicas"
+                    break
+                elif escolha_truque == 9:
+                    truque_1 = "Mensagem"
+                    break
+                elif escolha_truque == 10:
+                    truque_1 = "Prestidigitação"
+                    break
+                elif escolha_truque == 11:
+                    truque_1 = "Proteção contra Lâminas"
+                    break
+                elif escolha_truque == 12:
+                    truque_1 = "Raio de Fogo"
+                    break
+                elif escolha_truque == 13:
+                    truque_1 = "Raio de Gelo"
+                    break
+                elif escolha_truque == 14:
+                    truque_1 = "Rajada de Veneno"
+                    break
+                elif escolha_truque == 15:
+                    truque_1 = "Toque Arrepiante"
+                    break
+                elif escolha_truque == 16:
+                    truque_1 = "Toque Chocante"
+                    break
+                else:
+                    print("\n[ERRO] Opção inválida! Escolha um número de 1 a 16.")
+
+            truques.append(truque_1)
+
+            while True:
+                escolha_idioma = int(input("\nAlto Elfo: Escolha um idioma extra:\n1-Anão\n2-Abissal\n3-Celestial\n4-Dialeto Subterrâneo\n5-Dracônico\n6-Gigante\n7-Gnomo\n8-Goblin\n9-Halfling\n10-Idioma Profundo\n11-Infernal\n12-Orc\n13-Primordial\n14-Silvestre\n"))
+                
+                if escolha_idioma == 1:
+                    idioma_extra = "Anão\n"
+                    break
+                elif escolha_idioma == 2:
+                    idioma_extra = "Abissal\n"
+                    break
+                elif escolha_idioma == 3:
+                    idioma_extra = "Celestial\n"
+                    break
+                elif escolha_idioma == 4:
+                    idioma_extra = "Dialeto Subterrâneo\n"
+                    break
+                elif escolha_idioma == 5:
+                    idioma_extra = "Dracônico\n"
+                    break
+                elif escolha_idioma == 6:
+                    idioma_extra = "Gigante\n"
+                    break
+                elif escolha_idioma == 7:
+                    idioma_extra = "Gnomo\n"
+                    break
+                elif escolha_idioma == 8:
+                    idioma_extra = "Goblin\n"
+                    break
+                elif escolha_idioma == 9:
+                    idioma_extra = "Halfling\n"
+                    break
+                elif escolha_idioma == 10:
+                    idioma_extra = "Idioma Profundo\n"
+                    break
+                elif escolha_idioma == 11:
+                    idioma_extra = "Infernal\n"
+                    break
+                elif escolha_idioma == 12:
+                    idioma_extra = "Orc\n"
+                    break
+                elif escolha_idioma == 13:
+                    idioma_extra = "Primordial\n"
+                    break
+                elif escolha_idioma == 14:
+                    idioma_extra = "Silvestre\n"
+                    break
+                else:
+                    print("\n[ERRO] Opção inválida! Escolha um número de 1 a 14.")
+                    
+            idiomas.append(idioma_extra)
+            break
+
+        elif subraca == 2:
+            sabedoria = sabedoria + 1
+            deslocamento = 10.5
+            proficiencia_1 = "Proficiência com espadas longas\n"
+            proficiencia_2 = "Proficiência com espadas curtas\n"
+            proficiencia_3 = "Proficiência com arcos longos\n"
+            proficiencia_4 = "Proficiência com arcos curtos\n"
+            proficiencias.extend([proficiencia_1, proficiencia_2, proficiencia_3, proficiencia_4]) 
+
+            caracteristica_4 = "Você pode tentar se esconder mesmo quando você está apenas levemente obscurecido por folhagem, chuva forte, neve caindo, névoa ou outro fenômeno natural\n"
+            caracteristicas.append(caracteristica_4)
+            break
+
+        elif subraca == 3:
+            carisma = carisma + 1
+            caracteristica_4 = "Sua visão no escuro tem alcance de 36 metros\n"
+            visao_no_escuro_distancia = 36.0
+            caracteristicas.append(caracteristica_4)
+
+            desvantagem_1 = "Ataque - Se o inimigo ou você está sob luz solar direta\n"
+            desvantagem_2 = "Sabedoria - Se você está sob luz solar direta\n"
+            desvantagem_3 = "Percepção - Se o inimigo, você, ou qualquer coisa que você está tentando perceber está sob luz solar direta\n"
+            desvantagens.extend([desvantagem_1, desvantagem_2, desvantagem_3])
+
+            truque_1 = "Globos de Luz\n"
+            truques.append(truque_1)
+
+            proficiencia_1 = "Proficiência com rapieiras\n"
+            proficiencia_2 = "Proficiência com espadas curtas\n"
+            proficiencia_3 = "Proficiência com bestas de mão\n"
+            proficiencias.extend([proficiencia_1, proficiencia_2, proficiencia_3])
+            break
+            
+        else:
+            print("\n[ERRO] Opção inválida! Por favor, digite 1, 2 ou 3.")
+
+# --- CRIAÇÃO HALFLING ---
+if raca == 3:
+    destreza = destreza + 2 
+    deslocamento = 7.5
+
+    caracteristica_1 = "Quando tirar 1 natural pode rolar o dado novamente e deve usar o novo resultado\n"
+    caracteristica_2 = "Pode mover-se através do espaço de qualquer criatura que for de um tamanho maior que o seu\n"
+    caracteristicas.extend([caracteristica_1, caracteristica_2])
+
+    idioma_1 = "Comum\n"
+    idioma_2 = "Halfling\n"
+    idiomas.extend([idioma_1, idioma_2])
+
+    vantagem_1 = "Vantagem em teste de resistência contra ficar amedrontado\n"
+    vantagens.append(vantagem_1)
+
+    while True:
+        subraca = int(input("\nQual a sua Sub-Raça?\n1-Pés Leves\n2-Robusto\n"))
+
+        if subraca == 1:
+            carisma = carisma + 1
+            caracteristica_3 = "Pode tentar se esconder mesmo quando possuir apenas a cobertura de uma criatura que for no mínimo um tamanho maior que o seu\n"
+            caracteristicas.append(caracteristica_3)
+            break
+
+        elif subraca == 2:
+            constituicao = constituicao + 1
+            
+            vantagem_2 = "Vantagem em teste de resistência contra veneno\n"
+            vantagens.append(vantagem_2)
+
+            resistencia_1 = "Resistência contra dano de veneno\n"
+            resistencias.append(resistencia_1) 
+            break
+            
+        else:
+            print("\n[ERRO] Opção inválida! Por favor, digite 1 ou 2.")
+
+# --- CRIAÇÃO HUMANO ---
+if raca == 4:
+    forca = forca + 1
+    destreza = destreza + 1
+    constituicao = constituicao + 1
+    inteligencia = inteligencia + 1
+    sabedoria = sabedoria + 1
+    carisma = carisma + 1
+    
+    deslocamento = 9.0
+    
+    idioma_1 = "Comum\n"
+    idiomas.append(idioma_1)
+    
+    while True:
+        escolha_idioma = int(input("\nHumano: Escolha um idioma extra:\n1-Anão\n2-Abissal\n3-Celestial\n4-Dialeto Subterrâneo\n5-Dracônico\n6-Gigante\n7-Gnomo\n8-Goblin\n9-Halfling\n10-Idioma Profundo\n11-Infernal\n12-Orc\n13-Primordial\n14-Silvestre\n15-Élfico\n"))
+        
+        if escolha_idioma == 1:
+            idioma_extra = "Anão\n"
+            break
+        elif escolha_idioma == 2:
+            idioma_extra = "Abissal\n"
+            break
+        elif escolha_idioma == 3:
+            idioma_extra = "Celestial\n"
+            break
+        elif escolha_idioma == 4:
+            idioma_extra = "Dialeto Subterrâneo\n"
+            break
+        elif escolha_idioma == 5:
+            idioma_extra = "Dracônico\n"
+            break
+        elif escolha_idioma == 6:
+            idioma_extra = "Gigante\n"
+            break
+        elif escolha_idioma == 7:
+            idioma_extra = "Gnomo\n"
+            break
+        elif escolha_idioma == 8:
+            idioma_extra = "Goblin\n"
+            break
+        elif escolha_idioma == 9:
+            idioma_extra = "Halfling\n"
+            break
+        elif escolha_idioma == 10:
+            idioma_extra = "Idioma Profundo\n"
+            break
+        elif escolha_idioma == 11:
+            idioma_extra = "Infernal\n"
+            break
+        elif escolha_idioma == 12:
+            idioma_extra = "Orc\n"
+            break
+        elif escolha_idioma == 13:
+            idioma_extra = "Primordial\n"
+            break
+        elif escolha_idioma == 14:
+            idioma_extra = "Silvestre\n"
+            break
+        elif escolha_idioma == 15:
+            idioma_extra = "Élfico\n"
+            break
+        else:
+            print("\n[ERRO] Opção inválida! Escolha um número de 1 a 15.")
+            
+    idiomas.append(idioma_extra)
+
+# --- CRIAÇÃO DRACONATO ---
+if raca == 5:
+    forca = forca + 2
+    carisma = carisma + 1
+    deslocamento = 9.0
+
+    idioma_1 = "Comum\n"
+    idioma_2 = "Dracônico\n"
+    idiomas.extend([idioma_1, idioma_2])
+
+    while True:
+        ancestralidade = int(input("\nDraconato: Escolha sua Ancestralidade Dracônica (define seu sopro e resistência):\n1-Azul (Eletricidade)\n2-Branco (Frio)\n3-Bronze (Eletricidade)\n4-Cobre (Ácido)\n5-Latão (Fogo)\n6-Negro (Ácido)\n7-Ouro (Fogo)\n8-Prata (Frio)\n9-Verde (Veneno)\n10-Vermelho (Fogo)\n"))
+
+        if ancestralidade == 1:
+            caracteristica_1 = "Ancestralidade Dracônica (Azul): Você possui uma arma de sopro e resistência a dano ligados a essa ancestralidade\n"
+            caracteristicas.append(caracteristica_1)
+
+            resistencia_1 = "Resistência contra dano de Eletricidade\n"
+            resistencias.append(resistencia_1)
+
+            sopro_1 = "Sopro de Eletricidade (Linha 1,5m por 9m, Teste de Destreza). O dano é 2d6 no 1º nível. Requer um descanso curto ou longo para usar novamente\n"
+            sopros.append(sopro_1)
+            break
+
+        elif ancestralidade == 2:
+            caracteristica_1 = "Ancestralidade Dracônica (Branco): Você possui uma arma de sopro e resistência a dano ligados a essa ancestralidade\n"
+            caracteristicas.append(caracteristica_1)
+
+            resistencia_1 = "Resistência contra dano de Frio\n"
+            resistencias.append(resistencia_1)
+
+            sopro_1 = "Sopro de Frio (Cone de 4,5m, Teste de Constituição). O dano é 2d6 no 1º nível. Requer um descanso curto ou longo para usar novamente\n"
+            sopros.append(sopro_1)
+            break
+
+        elif ancestralidade == 3:
+            caracteristica_1 = "Ancestralidade Dracônica (Bronze): Você possui uma arma de sopro e resistência a dano ligados a essa ancestralidade\n"
+            caracteristicas.append(caracteristica_1)
+
+            resistencia_1 = "Resistência contra dano de Eletricidade\n"
+            resistencias.append(resistencia_1)
+
+            sopro_1 = "Sopro de Eletricidade (Linha 1,5m por 9m, Teste de Destreza). O dano é 2d6 no 1º nível. Requer um descanso curto ou longo para usar novamente\n"
+            sopros.append(sopro_1)
+            break
+
+        elif ancestralidade == 4:
+            caracteristica_1 = "Ancestralidade Dracônica (Cobre): Você possui uma arma de sopro e resistência a dano ligados a essa ancestralidade\n"
+            caracteristicas.append(caracteristica_1)
+
+            resistencia_1 = "Resistência contra dano de Ácido\n"
+            resistencias.append(resistencia_1)
+
+            sopro_1 = "Sopro de Ácido (Linha 1,5m por 9m, Teste de Destreza). O dano é 2d6 no 1º nível. Requer um descanso curto ou longo para usar novamente\n"
+            sopros.append(sopro_1)
+            break
+
+        elif ancestralidade == 5:
+            caracteristica_1 = "Ancestralidade Dracônica (Latão): Você possui uma arma de sopro e resistência a dano ligados a essa ancestralidade\n"
+            caracteristicas.append(caracteristica_1)
+
+            resistencia_1 = "Resistência contra dano de Fogo\n"
+            resistencias.append(resistencia_1)
+
+            sopro_1 = "Sopro de Fogo (Linha 1,5m por 9m, Teste de Destreza). O dano é 2d6 no 1º nível. Requer um descanso curto ou longo para usar novamente\n"
+            sopros.append(sopro_1)
+            break
+
+        elif ancestralidade == 6:
+            caracteristica_1 = "Ancestralidade Dracônica (Negro): Você possui uma arma de sopro e resistência a dano ligados a essa ancestralidade\n"
+            caracteristicas.append(caracteristica_1)
+
+            resistencia_1 = "Resistência contra dano de Ácido\n"
+            resistencias.append(resistencia_1)
+
+            sopro_1 = "Sopro de Ácido (Linha 1,5m por 9m, Teste de Destreza). O dano é 2d6 no 1º nível. Requer um descanso curto ou longo para usar novamente\n"
+            sopros.append(sopro_1)
+            break
+
+        elif ancestralidade == 7:
+            caracteristica_1 = "Ancestralidade Dracônica (Ouro): Você possui uma arma de sopro e resistência a dano ligados a essa ancestralidade\n"
+            caracteristicas.append(caracteristica_1)
+
+            resistencia_1 = "Resistência contra dano de Fogo\n"
+            resistencias.append(resistencia_1)
+
+            sopro_1 = "Sopro de Fogo (Cone de 4,5m, Teste de Destreza). O dano é 2d6 no 1º nível. Requer um descanso curto ou longo para usar novamente\n"
+            sopros.append(sopro_1)
+            break
+
+        elif ancestralidade == 8:
+            caracteristica_1 = "Ancestralidade Dracônica (Prata): Você possui uma arma de sopro e resistência a dano ligados a essa ancestralidade\n"
+            caracteristicas.append(caracteristica_1)
+
+            resistencia_1 = "Resistência contra dano de Frio\n"
+            resistencias.append(resistencia_1)
+
+            sopro_1 = "Sopro de Frio (Cone de 4,5m, Teste de Constituição). O dano é 2d6 no 1º nível. Requer um descanso curto ou longo para usar novamente\n"
+            sopros.append(sopro_1)
+            break
+
+        elif ancestralidade == 9:
+            caracteristica_1 = "Ancestralidade Dracônica (Verde): Você possui uma arma de sopro e resistência a dano ligados a essa ancestralidade\n"
+            caracteristicas.append(caracteristica_1)
+
+            resistencia_1 = "Resistência contra dano de Veneno\n"
+            resistencias.append(resistencia_1)
+
+            sopro_1 = "Sopro de Veneno (Cone de 4,5m, Teste de Constituição). O dano é 2d6 no 1º nível. Requer um descanso curto ou longo para usar novamente\n"
+            sopros.append(sopro_1)
+            break
+
+        elif ancestralidade == 10:
+            caracteristica_1 = "Ancestralidade Dracônica (Vermelho): Você possui uma arma de sopro e resistência a dano ligados a essa ancestralidade\n"
+            caracteristicas.append(caracteristica_1)
+
+            resistencia_1 = "Resistência contra dano de Fogo\n"
+            resistencias.append(resistencia_1)
+
+            sopro_1 = "Sopro de Fogo (Cone de 4,5m, Teste de Destreza). O dano é 2d6 no 1º nível. Requer um descanso curto ou longo para usar novamente\n"
+            sopros.append(sopro_1)
+            break
+
+        else:
+            print("\n[ERRO] Opção inválida! Escolha um número de 1 a 10.")
+
+# --- CRIAÇÃO GNOMO ---
+if raca == 6:
+    inteligencia = inteligencia + 2
+    deslocamento = 7.5
+
+    visao_no_escuro = True 
+    caracteristica_1 = "Visão no Escuro: Enxerga na penumbra a até 18m como luz plena, e no escuro como penumbra (tons de cinza)\n"
+    caracteristicas.append(caracteristica_1)
+    visao_no_escuro_distancia = 18.0
+
+    vantagem_1 = "Vantagem em todos os testes de resistência de Inteligência contra magias\n"
+    vantagem_2 = "Vantagem em todos os testes de resistência de Sabedoria contra magias\n"
+    vantagem_3 = "Vantagem em todos os testes de resistência de Carisma contra magias\n"
+    vantagens.extend([vantagem_1, vantagem_2, vantagem_3])
+
+    idioma_1 = "Comum\n"
+    idioma_2 = "Gnômico\n"
+    idiomas.extend([idioma_1, idioma_2])
+
+    while True:
+        subraca = int(input("\nQual a sua Sub-Raça?\n1-Gnomo da Floresta\n2-Gnomo das Rochas\n"))
+
+        if subraca == 1:
+            destreza = destreza + 1
+
+            truque_1 = "Ilusão Menor\n"
+            truques.append(truque_1)
+
+            caracteristica_2 = "Através de sons e gestos, você pode comunicar ideias simples para Bestas pequenas ou menores\n"
+            caracteristicas.append(caracteristica_2)
+            break
+
+        elif subraca == 2:
+            constituicao = constituicao + 1
+            
+            caracteristica_2 = "Toda vez que você fizer um teste de Inteligência (História) relacionado a itens mágicos, objetos alquímicos ou mecanismos tecnológicos, você pode adicionar o dobro do seu bônus de proficiência, ao invés de qualquer bônus de proficiência que você normalmente use\n"
+            caracteristicas.append(caracteristica_2)
+
+            proficiencia_1 = "Proficiência com as ferramentas de artesão: ferramentas de engenhoqueiro"
+
+            caracteristica_3 = "Com ferramentas de engenhoqueiro você pode gastar 1 hora e 10 peças de ouro em materiais para construir um mecanismo Miúdo (CA 5, 1 pv). O mecanismo para de funcionar após 24 horas (a não ser que você gaste 1 hora reparando-o para manter o mecanismo funcionando), ou quando você usa sua ação para desmantelá-lo; nesse momento, você pode recuperar o material usado para criá-lo. Você pode ter até três desses mecanismos ativos ao mesmo tempo\n"
+            caracteristicas.append(caracteristica_3)
+
+            engenhoca_1 = "Brinquedo Mecânico. Esse brinquedo é um animal, monstro ou pessoa mecânica, como um sapo, rato, pássaro, dragão ou soldado. Quando colocado no chão, o brinquedo se move 1,5 metro pelo chão em cada umdos seus turnos em uma direção aleatória. Ele faz barulhos apropriados a criatura que ele representa\n"
+            engenhoca_2 = "Isqueiro Mecânico. O mecanismo produz uma miniatura de chama, que você pode usar para acender uma vela, tocha ou fogueira. Usar o mecanismo requer sua ação\n"
+            engenhoca_3 = "Caixa de Música. Quando aberta, essa caixa de música toca uma canção a um volume moderado. A caixa para de tocar quando alcança o fim da música ou quando é fechada\n"
+            engenhocas.extend([engenhoca_1, engenhoca_2, engenhoca_3])
+            break
+
+        else:
+            print("\n[ERRO] Opção inválida! Por favor, digite 1 ou 2.")
+
+# --- CRIAÇÃO MEIO-ELFO ---
+if raca == 7:
+    carisma = carisma + 2
+    deslocamento = 9.0
+
+    visao_no_escuro = True 
+    visao_no_escuro_distancia = 18.0
+
+    caracteristica_1 = "Visão no Escuro: Enxerga na penumbra a até 18m como luz plena, e no escuro como penumbra (tons de cinza)\n"
+    caracteristica_2 = "Ancestralidade Feérica: Magias não podem colocá-lo para dormir\n"
+    caracteristicas.extend([caracteristica_1, caracteristica_2])
+
+    vantagem_1 = "Vantagem em testes de resistência para resistir a ser enfeitiçado\n"
+    vantagens.append(vantagem_1)
+
+    idioma_1 = "Comum\n"
+    idioma_2 = "Élfico\n"
+    idiomas.extend([idioma_1, idioma_2])
+
+    # --- ESCOLHA DOS 2 ATRIBUTOS EXTRAS ---
+    print("\nMeio-Elfo: Você ganha +2 em Carisma por padrão.")
+    while True:
+        atributo_1 = int(input("Escolha o PRIMEIRO atributo para receber +1:\n1-Força\n2-Destreza\n3-Constituição\n4-Inteligência\n5-Sabedoria\n"))
+        atributo_2 = int(input("Escolha o SEGUNDO atributo para receber +1 (deve ser diferente do primeiro):\n1-Força\n2-Destreza\n3-Constituição\n4-Inteligência\n5-Sabedoria\n"))
+
+        if atributo_1 == atributo_2:
+            print("\n[ERRO] Você deve escolher dois atributos diferentes!")
+            continue
+
+        if (1 <= atributo_1 <= 5) and (1 <= atributo_2 <= 5):
+            
+            # Aplicando o primeiro atributo
+            if atributo_1 == 1:
+                forca = forca + 1
+            elif atributo_1 == 2:
+                destreza = destreza + 1
+            elif atributo_1 == 3:
+                constituicao = constituicao + 1
+            elif atributo_1 == 4:
+                inteligencia = inteligencia + 1
+            elif atributo_1 == 5:
+                sabedoria = sabedoria + 1
+
+            # Aplicando o segundo atributo
+            if atributo_2 == 1:
+                forca = forca + 1
+            elif atributo_2 == 2:
+                destreza = destreza + 1
+            elif atributo_2 == 3:
+                constituicao = constituicao + 1
+            elif atributo_2 == 4:
+                inteligencia = inteligencia + 1
+            elif atributo_2 == 5:
+                sabedoria = sabedoria + 1
+                
+            break
+        else:
+            print("\n[ERRO] Opção inválida! Escolha números de 1 a 5.")
+
+    # --- ESCOLHA DE 2 PERÍCIAS EXTRAS ---
+    print("\nMeio-Elfo: Versatilidade em Perícia. Você ganha proficiência em duas perícias à sua escolha.")
+    
+    # Primeira Perícia
+    while True:
+        escolha_pericia_1 = int(input("\nEscolha a PRIMEIRA perícia:\n1-Acrobacia\n2-Arcanismo\n3-Atletismo\n4-Atuação\n5-Enganação\n6-Furtividade\n7-História\n8-Intimidação\n9-Intuição\n10-Investigação\n11-Lidar com Animais\n12-Medicina\n13-Natureza\n14-Percepção\n15-Persuasão\n16-Prestidigitação\n17-Religião\n18-Sobrevivência\n"))
+        
+        if escolha_pericia_1 == 1:
+            pericia_1 = "Acrobacia\n"
+            break
+        elif escolha_pericia_1 == 2:
+            pericia_1 = "Arcanismo\n"
+            break
+        elif escolha_pericia_1 == 3:
+            pericia_1 = "Atletismo\n"
+            break
+        elif escolha_pericia_1 == 4:
+            pericia_1 = "Atuação\n"
+            break
+        elif escolha_pericia_1 == 5:
+            pericia_1 = "Enganação\n"
+            break
+        elif escolha_pericia_1 == 6:
+            pericia_1 = "Furtividade\n"
+            break
+        elif escolha_pericia_1 == 7:
+            pericia_1 = "História\n"
+            break
+        elif escolha_pericia_1 == 8:
+            pericia_1 = "Intimidação\n"
+            break
+        elif escolha_pericia_1 == 9:
+            pericia_1 = "Intuição\n"
+            break
+        elif escolha_pericia_1 == 10:
+            pericia_1 = "Investigação\n"
+            break
+        elif escolha_pericia_1 == 11:
+            pericia_1 = "Lidar com Animais\n"
+            break
+        elif escolha_pericia_1 == 12:
+            pericia_1 = "Medicina\n"
+            break
+        elif escolha_pericia_1 == 13:
+            pericia_1 = "Natureza\n"
+            break
+        elif escolha_pericia_1 == 14:
+            pericia_1 = "Percepção\n"
+            break
+        elif escolha_pericia_1 == 15:
+            pericia_1 = "Persuasão\n"
+            break
+        elif escolha_pericia_1 == 16:
+            pericia_1 = "Prestidigitação\n"
+            break
+        elif escolha_pericia_1 == 17:
+            pericia_1 = "Religião\n"
+            break
+        elif escolha_pericia_1 == 18:
+            pericia_1 = "Sobrevivência\n"
+            break
+        else:
+            print("\n[ERRO] Opção inválida! Escolha um número de 1 a 18.")
+
+    # Segunda Perícia
+    while True:
+        escolha_pericia_2 = int(input("\nEscolha a SEGUNDA perícia (deve ser diferente da primeira):\n1-Acrobacia\n2-Arcanismo\n3-Atletismo\n4-Atuação\n5-Enganação\n6-Furtividade\n7-História\n8-Intimidação\n9-Intuição\n10-Investigação\n11-Lidar com Animais\n12-Medicina\n13-Natureza\n14-Percepção\n15-Persuasão\n16-Prestidigitação\n17-Religião\n18-Sobrevivência\n"))
+        
+        if escolha_pericia_2 == escolha_pericia_1:
+            print("\n[ERRO] Você já escolheu essa perícia! Escolha uma diferente.")
+            continue
+            
+        if escolha_pericia_2 == 1:
+            pericia_2 = "Acrobacia\n"
+            break
+        elif escolha_pericia_2 == 2:
+            pericia_2 = "Arcanismo\n"
+            break
+        elif escolha_pericia_2 == 3:
+            pericia_2 = "Atletismo\n"
+            break
+        elif escolha_pericia_2 == 4:
+            pericia_2 = "Atuação\n"
+            break
+        elif escolha_pericia_2 == 5:
+            pericia_2 = "Enganação\n"
+            break
+        elif escolha_pericia_2 == 6:
+            pericia_2 = "Furtividade\n"
+            break
+        elif escolha_pericia_2 == 7:
+            pericia_2 = "História\n"
+            break
+        elif escolha_pericia_2 == 8:
+            pericia_2 = "Intimidação\n"
+            break
+        elif escolha_pericia_2 == 9:
+            pericia_2 = "Intuição\n"
+            break
+        elif escolha_pericia_2 == 10:
+            pericia_2 = "Investigação\n"
+            break
+        elif escolha_pericia_2 == 11:
+            pericia_2 = "Lidar com Animais\n"
+            break
+        elif escolha_pericia_2 == 12:
+            pericia_2 = "Medicina\n"
+            break
+        elif escolha_pericia_2 == 13:
+            pericia_2 = "Natureza\n"
+            break
+        elif escolha_pericia_2 == 14:
+            pericia_2 = "Percepção\n"
+            break
+        elif escolha_pericia_2 == 15:
+            pericia_2 = "Persuasão\n"
+            break
+        elif escolha_pericia_2 == 16:
+            pericia_2 = "Prestidigitação\n"
+            break
+        elif escolha_pericia_2 == 17:
+            pericia_2 = "Religião\n"
+            break
+        elif escolha_pericia_2 == 18:
+            pericia_2 = "Sobrevivência\n"
+            break
+        else:
+            print("\n[ERRO] Opção inválida! Escolha um número de 1 a 18.")
+            
+    pericias.extend([pericia_1, pericia_2])
+
+    # --- ESCOLHA DO IDIOMA EXTRA ---
+    while True:
+        escolha_idioma = int(input("\nMeio-Elfo: Escolha um idioma extra:\n1-Anão\n2-Abissal\n3-Celestial\n4-Dialeto Subterrâneo\n5-Dracônico\n6-Gigante\n7-Gnomo\n8-Goblin\n9-Halfling\n10-Idioma Profundo\n11-Infernal\n12-Orc\n13-Primordial\n14-Silvestre\n"))
+        
+        if escolha_idioma == 1:
+            idioma_3 = "Anão\n"
+            break
+        elif escolha_idioma == 2:
+            idioma_3 = "Abissal\n"
+            break
+        elif escolha_idioma == 3:
+            idioma_3 = "Celestial\n"
+            break
+        elif escolha_idioma == 4:
+            idioma_3 = "Dialeto Subterrâneo\n"
+            break
+        elif escolha_idioma == 5:
+            idioma_3 = "Dracônico\n"
+            break
+        elif escolha_idioma == 6:
+            idioma_3 = "Gigante\n"
+            break
+        elif escolha_idioma == 7:
+            idioma_3 = "Gnomo\n"
+            break
+        elif escolha_idioma == 8:
+            idioma_3 = "Goblin\n"
+            break
+        elif escolha_idioma == 9:
+            idioma_3 = "Halfling\n"
+            break
+        elif escolha_idioma == 10:
+            idioma_3 = "Idioma Profundo\n"
+            break
+        elif escolha_idioma == 11:
+            idioma_3 = "Infernal\n"
+            break
+        elif escolha_idioma == 12:
+            idioma_3 = "Orc\n"
+            break
+        elif escolha_idioma == 13:
+            idioma_3 = "Primordial\n"
+            break
+        elif escolha_idioma == 14:
+            idioma_3 = "Silvestre\n"
+            break
+        else:
+            print("\n[ERRO] Opção inválida! Escolha um número de 1 a 14.")
+            
+    idiomas.append(idioma_3)
+
+# --- CRIAÇÃO MEIO-ORC ---
+if raca == 8:
+    forca = forca + 2
+    constituicao = constituicao + 1
+    deslocamento = 9.0
+
+    visao_no_escuro = True 
+    caracteristica_1 = "Visão no Escuro: Enxerga na penumbra a até 18m como luz plena, e no escuro como penumbra (tons de cinza)\n"
+    caracteristicas.append(caracteristica_1)
+    visao_no_escuro_distancia = 18.0
+
+    pericia_1 = "Intimidação\n"
+    pericias.append(pericia_1)
+
+    caracteristica_2 = "Resistência Implacável: Quando você é reduzido a 0 pontos de vida mas não é morto instantaneamente, você pode cair para 1 ponto de vida em vez disso. Você não pode usar essa característica de novo até terminar um descanso longo\n"
+    caracteristica_3 = "Ataques Selvagens: Quando você acerta um ataque crítico com uma arma corpo-a-corpo, você pode rolar um dos dados de dano da arma mais uma vez e adicioná-lo ao dano extra do acerto crítico\n"
+    caracteristicas.extend([caracteristica_2, caracteristica_3])
+
+    idioma_1 = "Comum\n"
+    idioma_2 = "Orc\n"
+    idiomas.extend([idioma_1, idioma_2])
+
+# --- CRIAÇÃO TIEFLING ---
+if raca == 9:
+    carisma = carisma + 2
+    inteligencia = inteligencia + 1
+    deslocamento = 9.0
+
+    visao_no_escuro = True 
+    visao_no_escuro_distancia = 18.0
+    
+    caracteristica_1 = "Visão no Escuro: Enxerga na penumbra a até 18m como luz plena, e no escuro como penumbra (tons de cinza)\n"
+    caracteristicas.append(caracteristica_1)
+
+    resistencia_1 = "Resistência contra dano de Fogo\n"
+    resistencias.append(resistencia_1)
+
+    idioma_1 = "Comum\n"
+    idioma_2 = "Infernal\n"
+    idiomas.extend([idioma_1, idioma_2])
+
+    truque_1 = "Taumaturgia\n"
+    truques.append(truque_1)
+
+    caracteristica_2 = "Legado Infernal (Nível 1): Você conhece o truque Taumaturgia\n"
+    caracteristica_3 = "Legado Infernal (Nível 3): Você pode conjurar a magia Repreensão Infernal como uma magia de 2º nível uma vez por descanso longo\n"
+    caracteristica_4 = "Legado Infernal (Nível 5): Você pode conjurar a magia Escuridão uma vez por descanso longo. Carisma é o seu atributo de conjuração para essas magias\n"
+    caracteristicas.extend([caracteristica_2, caracteristica_3, caracteristica_4])
+
+# ---------------
+# --- CLASSES ---
+# ---------------
+classe = int(input("Qual a classe do seu personagem?\n1-Bárbaro\n2-Bardo\n3-Bruxo\n4-Clérigo\n5-Druida\n6-Feiticeiro\n7-Guerreiro\n8-Ladino\n9-Mago\n10-Monge\n11-Paladino\n12-Patrulheiro\n"))
+
+# --- CLASSE: BÁRBARO ---
+if classe == 1:
+    tamanho_dado_vida = 12
+    quantia_dado_por_nivel = 1
+    vida_max = vida_max + tamanho_dado_vida
+    
+    proficiencia_classe_1 = "Proficiência em armaduras leves\n"
+    proficiencia_classe_2 = "Proficiência em armaduras médias\n"
+    proficiencia_classe_3 = "Proficiência em escudos\n"
+    proficiencia_classe_4 = "Proficiência com armas simples\n"
+    proficiencia_classe_5 = "Proficiência com armas marciais\n"
+    proficiencia_classe_6 = "Proficiência em testes de resistência de Força\n"
+    proficiencia_classe_7 = "Proficiência em testes de resistência de Constituição\n"
+    proficiencias.extend([proficiencia_classe_1, proficiencia_classe_2, proficiencia_classe_3, proficiencia_classe_4, proficiencia_classe_5, proficiencia_classe_6, proficiencia_classe_7])
+
+    caracteristica_classe_1 = "Fúria: No seu turno, você pode entrar em fúria como uma ação bônus (2 vezes por descanso longo). Você ganha vantagem em testes de Força e testes de resistência de Força, ganha um bônus de dano corpo-a-corpo (+2) e resistência a dano de concussão, perfurante e cortante\n"
+    caracteristica_classe_2 = "Defesa Sem Armadura: Enquanto você não estiver usando nenhuma armadura, sua Classe de Armadura será 10 + seu modificador de Destreza + seu modificador de Constituição. Você pode usar um escudo e continuar a receber esse benefício\n"
+    caracteristicas.extend([caracteristica_classe_1, caracteristica_classe_2])
+
+    print("\nBárbaro: Você ganha proficiência em duas perícias da lista da sua classe.")
+    
+    # Primeira Perícia do Bárbaro
+    while True:
+        escolha_pericia_1 = int(input("\nEscolha a PRIMEIRA perícia:\n1-Atletismo\n2-Intimidação\n3-Lidar com Animais\n4-Natureza\n5-Percepção\n6-Sobrevivência\n"))
+        
+        if escolha_pericia_1 == 1:
+            pericia_classe_1 = "Atletismo\n"
+            break
+        elif escolha_pericia_1 == 2:
+            pericia_classe_1 = "Intimidação\n"
+            break
+        elif escolha_pericia_1 == 3:
+            pericia_classe_1 = "Lidar com Animais\n"
+            break
+        elif escolha_pericia_1 == 4:
+            pericia_classe_1 = "Natureza\n"
+            break
+        elif escolha_pericia_1 == 5:
+            pericia_classe_1 = "Percepção\n"
+            break
+        elif escolha_pericia_1 == 6:
+            pericia_classe_1 = "Sobrevivência\n"
+            break
+        else:
+            print("\n[ERRO] Opção inválida! Escolha um número de 1 a 6.")
+            
+    # Segunda Perícia do Bárbaro
+    while True:
+        escolha_pericia_2 = int(input("\nEscolha a SEGUNDA perícia (deve ser diferente da primeira):\n1-Atletismo\n2-Intimidação\n3-Lidar com Animais\n4-Natureza\n5-Percepção\n6-Sobrevivência\n"))
+        
+        if escolha_pericia_2 == escolha_pericia_1:
+            print("\n[ERRO] Você já escolheu essa perícia! Escolha uma diferente.")
+            continue
+            
+        if escolha_pericia_2 == 1:
+            pericia_classe_2 = "Atletismo\n"
+            break
+        elif escolha_pericia_2 == 2:
+            pericia_classe_2 = "Intimidação\n"
+            break
+        elif escolha_pericia_2 == 3:
+            pericia_classe_2 = "Lidar com Animais\n"
+            break
+        elif escolha_pericia_2 == 4:
+            pericia_classe_2 = "Natureza\n"
+            break
+        elif escolha_pericia_2 == 5:
+            pericia_classe_2 = "Percepção\n"
+            break
+        elif escolha_pericia_2 == 6:
+            pericia_classe_2 = "Sobrevivência\n"
+            break
+        else:
+            print("\n[ERRO] Opção inválida! Escolha um número de 1 a 6.")
+            
+    pericias.extend([pericia_classe_1, pericia_classe_2])
+
+# --- CLASSE: BARDO ---
+elif classe == 2:
+    tamanho_dado_vida = 8
+    quantia_dado_por_nivel = 1
+    vida_max = vida_max + tamanho_dado_vida
+    espacos_nivel_1 = 2
+    espacos_nivel_2 = 0
+    espacos_nivel_3 = 0
+    espacos_nivel_4 = 0
+    espacos_nivel_5 = 0
+
+    proficiencia_classe_1 = "Proficiência em armaduras leves\n"
+    proficiencia_classe_2 = "Proficiência com armas simples\n"
+    proficiencia_classe_3 = "Proficiência com bestas de mão\n"
+    proficiencia_classe_4 = "Proficiência com espadas longas\n"
+    proficiencia_classe_5 = "Proficiência com rapieiras\n"
+    proficiencia_classe_6 = "Proficiência com espadas curtas\n"
+    proficiencia_classe_7 = "Proficiência em testes de resistência de Destreza\n"
+    proficiencia_classe_8 = "Proficiência em testes de resistência de Carisma\n"
+    proficiencias.extend([proficiencia_classe_1, proficiencia_classe_2, proficiencia_classe_3, proficiencia_classe_4, proficiencia_classe_5, proficiencia_classe_6, proficiencia_classe_7, proficiencia_classe_8])
+
+    caracteristica_classe_1 = "Inspiração de Bardo (d6): Use uma ação bônus para dar um d6 de inspiração a uma criatura até 18m\n"
+    caracteristica_classe_2 = "Conjuração (Bardo): Carisma é o seu atributo de conjuração\n"
+    caracteristicas.extend([caracteristica_classe_1, caracteristica_classe_2])
+
+    # 3 Instrumentos Musicais
+    print("\nBardo: Você ganha proficiência em TRÊS instrumentos musicais à sua escolha.")
+    for i in range(1, 4):
+        while True:
+            escolha_instrumento = int(input(f"Escolha o {i}º instrumento:\n1-Alaúde\n2-Flauta\n3-Flauta de Pã\n4-Gaita de Foles\n5-Lira\n6-Tambor\n7-Trombeta\n8-Viola\n"))
+            if escolha_instrumento == 1:
+                proficiencia_inst = "Proficiência com Alaúde\n"
+                break
+            elif escolha_instrumento == 2:
+                proficiencia_inst = "Proficiência com Flauta\n"
+                break
+            elif escolha_instrumento == 3:
+                proficiencia_inst = "Proficiência com Flauta de Pã\n"
+                break
+            elif escolha_instrumento == 4:
+                proficiencia_inst = "Proficiência com Gaita de Foles\n"
+                break
+            elif escolha_instrumento == 5:
+                proficiencia_inst = "Proficiência com Lira\n"
+                break
+            elif escolha_instrumento == 6:
+                proficiencia_inst = "Proficiência com Tambor\n"
+                break
+            elif escolha_instrumento == 7:
+                proficiencia_inst = "Proficiência com Trombeta\n"
+                break
+            elif escolha_instrumento == 8:
+                proficiencia_inst = "Proficiência com Viola\n"
+                break
+            else:
+                print("\n[ERRO] Opção inválida!")
+        
+        if i == 1:
+            proficiencia_classe_9 = proficiencia_inst
+        elif i == 2:
+            proficiencia_classe_10 = proficiencia_inst
+        elif i == 3:
+            proficiencia_classe_11 = proficiencia_inst
+            
+    proficiencias.extend([proficiencia_classe_9, proficiencia_classe_10, proficiencia_classe_11])
+
+    # 3 Perícias quaisquer
+    print("\nBardo: Versatilidade em Perícia. Escolha TRÊS perícias QUAISQUER.")
+    for i in range(1, 4):
+        while True:
+            escolha_pericia = int(input(f"Escolha a {i}ª perícia:\n1-Acrobacia\n2-Arcanismo\n3-Atletismo\n4-Atuação\n5-Enganação\n6-Furtividade\n7-História\n8-Intimidação\n9-Intuição\n10-Investigação\n11-Lidar com Animais\n12-Medicina\n13-Natureza\n14-Percepção\n15-Persuasão\n16-Prestidigitação\n17-Religião\n18-Sobrevivência\n"))
+            if i > 1 and escolha_pericia == escolha_pericia_1:
+                print("[ERRO] Você já escolheu essa perícia!")
+                continue
+            if i > 2 and escolha_pericia == escolha_pericia_2:
+                print("[ERRO] Você já escolheu essa perícia!")
+                continue
+
+            if escolha_pericia == 1: pericia_escolhida = "Acrobacia\n"; break
+            elif escolha_pericia == 2: pericia_escolhida = "Arcanismo\n"; break
+            elif escolha_pericia == 3: pericia_escolhida = "Atletismo\n"; break
+            elif escolha_pericia == 4: pericia_escolhida = "Atuação\n"; break
+            elif escolha_pericia == 5: pericia_escolhida = "Enganação\n"; break
+            elif escolha_pericia == 6: pericia_escolhida = "Furtividade\n"; break
+            elif escolha_pericia == 7: pericia_escolhida = "História\n"; break
+            elif escolha_pericia == 8: pericia_escolhida = "Intimidação\n"; break
+            elif escolha_pericia == 9: pericia_escolhida = "Intuição\n"; break
+            elif escolha_pericia == 10: pericia_escolhida = "Investigação\n"; break
+            elif escolha_pericia == 11: pericia_escolhida = "Lidar com Animais\n"; break
+            elif escolha_pericia == 12: pericia_escolhida = "Medicina\n"; break
+            elif escolha_pericia == 13: pericia_escolhida = "Natureza\n"; break
+            elif escolha_pericia == 14: pericia_escolhida = "Percepção\n"; break
+            elif escolha_pericia == 15: pericia_escolhida = "Persuasão\n"; break
+            elif escolha_pericia == 16: pericia_escolhida = "Prestidigitação\n"; break
+            elif escolha_pericia == 17: pericia_escolhida = "Religião\n"; break
+            elif escolha_pericia == 18: pericia_escolhida = "Sobrevivência\n"; break
+            else: print("\n[ERRO] Inválido.")
+
+        if i == 1:
+            escolha_pericia_1 = escolha_pericia
+            pericia_classe_1 = pericia_escolhida
+        elif i == 2:
+            escolha_pericia_2 = escolha_pericia
+            pericia_classe_2 = pericia_escolhida
+        elif i == 3:
+            escolha_pericia_3 = escolha_pericia
+            pericia_classe_3 = pericia_escolhida
+            
+    pericias.extend([pericia_classe_1, pericia_classe_2, pericia_classe_3])
+
+    # 2 Truques
+    print("\nBardo: Escolha DOIS truques.")
+    for i in range(1, 3):
+        while True:
+            escolha_truque = int(input(f"Escolha o {i}º truque:\n1-Amizade\n2-Ataque Certeiro\n3-Consertar\n4-Ilusão Menor\n5-Luz\n6-Mãos Mágicas\n7-Mensagem\n8-Prestidigitação\n9-Zombaria Viciosa\n"))
+            if i > 1 and escolha_truque == truque_salvo_1:
+                print("[ERRO] Você já escolheu esse truque!")
+                continue
+            
+            if escolha_truque == 1: truque_escolhido = "Amizade\n"; break
+            elif escolha_truque == 2: truque_escolhido = "Ataque Certeiro\n"; break
+            elif escolha_truque == 3: truque_escolhido = "Consertar\n"; break
+            elif escolha_truque == 4: truque_escolhido = "Ilusão Menor\n"; break
+            elif escolha_truque == 5: truque_escolhido = "Luz\n"; break
+            elif escolha_truque == 6: truque_escolhido = "Mãos Mágicas\n"; break
+            elif escolha_truque == 7: truque_escolhido = "Mensagem\n"; break
+            elif escolha_truque == 8: truque_escolhido = "Prestidigitação\n"; break
+            elif escolha_truque == 9: truque_escolhido = "Zombaria Viciosa\n"; break
+            else: print("\n[ERRO] Inválido.")
+            
+        if i == 1:
+            truque_salvo_1 = escolha_truque
+            truque_classe_1 = truque_escolhido
+        elif i == 2:
+            truque_salvo_2 = escolha_truque
+            truque_classe_2 = truque_escolhido
+            
+    truques.extend([truque_classe_1, truque_classe_2])
+
+    # 4 Magias de Nível 1
+    print("\nBardo: Escolha QUATRO magias de nível 1.")
+    for i in range(1, 5):
+        while True:
+            escolha_magia = int(input(f"Escolha a {i}ª magia:\n1-Compreender Idiomas\n2-Curar Ferimentos\n3-Detectar Magia\n4-Enfeitiçar Pessoa\n5-Fogo das Fadas\n6-Identificar\n7-Onda Trovejante\n8-Palavra Curativa\n9-Queda Suave\n10-Riso Histérico de Tasha\n11-Sono\n12-Sussurros Dissonantes\n"))
+            if i > 1 and escolha_magia == magia_salva_1: print("[ERRO] Já escolhida."); continue
+            if i > 2 and escolha_magia == magia_salva_2: print("[ERRO] Já escolhida."); continue
+            if i > 3 and escolha_magia == magia_salva_3: print("[ERRO] Já escolhida."); continue
+            
+            if escolha_magia == 1: magia_escolhida = "Compreender Idiomas\n"; break
+            elif escolha_magia == 2: magia_escolhida = "Curar Ferimentos\n"; break
+            elif escolha_magia == 3: magia_escolhida = "Detectar Magia\n"; break
+            elif escolha_magia == 4: magia_escolhida = "Enfeitiçar Pessoa\n"; break
+            elif escolha_magia == 5: magia_escolhida = "Fogo das Fadas\n"; break
+            elif escolha_magia == 6: magia_escolhida = "Identificar\n"; break
+            elif escolha_magia == 7: magia_escolhida = "Onda Trovejante\n"; break
+            elif escolha_magia == 8: magia_escolhida = "Palavra Curativa\n"; break
+            elif escolha_magia == 9: magia_escolhida = "Queda Suave\n"; break
+            elif escolha_magia == 10: magia_escolhida = "Riso Histérico de Tasha\n"; break
+            elif escolha_magia == 11: magia_escolhida = "Sono\n"; break
+            elif escolha_magia == 12: magia_escolhida = "Sussurros Dissonantes\n"; break
+            else: print("\n[ERRO] Inválido.")
+            
+        if i == 1:
+            magia_salva_1 = escolha_magia
+            magia_1 = magia_escolhida
+        elif i == 2:
+            magia_salva_2 = escolha_magia
+            magia_2 = magia_escolhida
+        elif i == 3:
+            magia_salva_3 = escolha_magia
+            magia_3 = magia_escolhida
+        elif i == 4:
+            magia_salva_4 = escolha_magia
+            magia_4 = magia_escolhida
+            
+    magias.extend([magia_1, magia_2, magia_3, magia_4])
+
+
+
+input("\nClique enter para sair...")
