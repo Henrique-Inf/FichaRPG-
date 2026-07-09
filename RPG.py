@@ -2159,4 +2159,59 @@ elif classe == 10:
             
     pericias.extend([pericia_classe_1, pericia_classe_2])
 
+# --- CLASSE: PALADINO ---
+elif classe == 11:
+    tamanho_dado_vida = 10
+    quantia_dado_por_nivel = 1
+    vida_max = vida_max + tamanho_dado_vida
+    
+    # O Paladino só adquire magias no nível 2, zerando espaços para evitar erros no nível 1
+    espacos_nivel_1 = 0
+    espacos_nivel_2 = 0
+    espacos_nivel_3 = 0
+    espacos_nivel_4 = 0
+    espacos_nivel_5 = 0
+
+    proficiencia_classe_1 = "Proficiência em todas as armaduras e escudos\n"
+    proficiencia_classe_2 = "Proficiência em armas simples e marciais\n"
+    proficiencia_classe_3 = "Proficiência em testes de resistência de Sabedoria\n"
+    proficiencia_classe_4 = "Proficiência em testes de resistência de Carisma\n"
+    proficiencias.extend([proficiencia_classe_1, proficiencia_classe_2, proficiencia_classe_3, proficiencia_classe_4])
+
+    caracteristica_classe_1 = "Sentido Divino: Como uma ação, você pode detectar a presença de celestiais, corruptores e mortos-vivos, bem como lugares/objetos consagrados ou profanados, a até 18 metros\n"
+    caracteristica_classe_2 = "Cura pelas Mãos: Você possui uma reserva de poder curativo igual a 5 vezes seu nível. Como uma ação, você pode tocar uma criatura e curar seus PVs, ou gastar 5 pontos para curar doenças/venenos\n"
+    caracteristicas.extend([caracteristica_classe_1, caracteristica_classe_2])
+
+    # --- 2 Perícias ---
+    print("\nPaladino: Você ganha proficiência em DUAS perícias da lista da sua classe.")
+    # Primeira Perícia
+    while True:
+        escolha_pericia_1 = int(input("Escolha a PRIMEIRA perícia:\n1-Atletismo\n2-Intimidação\n3-Intuição\n4-Medicina\n5-Persuasão\n6-Religião\n"))
+        
+        if escolha_pericia_1 == 1: pericia_classe_1 = "Atletismo\n"; break
+        elif escolha_pericia_1 == 2: pericia_classe_1 = "Intimidação\n"; break
+        elif escolha_pericia_1 == 3: pericia_classe_1 = "Intuição\n"; break
+        elif escolha_pericia_1 == 4: pericia_classe_1 = "Medicina\n"; break
+        elif escolha_pericia_1 == 5: pericia_classe_1 = "Persuasão\n"; break
+        elif escolha_pericia_1 == 6: pericia_classe_1 = "Religião\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    # Segunda Perícia
+    while True:
+        escolha_pericia_2 = int(input("Escolha a SEGUNDA perícia (deve ser diferente da primeira):\n1-Atletismo\n2-Intimidação\n3-Intuição\n4-Medicina\n5-Persuasão\n6-Religião\n"))
+        
+        if escolha_pericia_2 == escolha_pericia_1:
+            print("\n[ERRO] Você já escolheu essa perícia! Escolha uma diferente.")
+            continue
+            
+        if escolha_pericia_2 == 1: pericia_classe_2 = "Atletismo\n"; break
+        elif escolha_pericia_2 == 2: pericia_classe_2 = "Intimidação\n"; break
+        elif escolha_pericia_2 == 3: pericia_classe_2 = "Intuição\n"; break
+        elif escolha_pericia_2 == 4: pericia_classe_2 = "Medicina\n"; break
+        elif escolha_pericia_2 == 5: pericia_classe_2 = "Persuasão\n"; break
+        elif escolha_pericia_2 == 6: pericia_classe_2 = "Religião\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    pericias.extend([pericia_classe_1, pericia_classe_2])
+
 input("\nClique enter para sair...")
