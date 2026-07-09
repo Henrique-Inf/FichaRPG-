@@ -2092,4 +2092,71 @@ elif classe == 9:
 
     magias.extend([magia_classe_1, magia_classe_2])
 
+# --- CLASSE: MONGE ---
+elif classe == 10:
+    tamanho_dado_vida = 8
+    quantia_dado_por_nivel = 1
+    vida_max = vida_max + tamanho_dado_vida
+    
+    # O Monge não possui magia no nível 1, zerando espaços para evitar erros
+    espacos_nivel_1 = 0
+    espacos_nivel_2 = 0
+    espacos_nivel_3 = 0
+    espacos_nivel_4 = 0
+    espacos_nivel_5 = 0
+
+    proficiencia_classe_1 = "Proficiência com armas simples e espadas curtas\n"
+    proficiencia_classe_2 = "Proficiência em testes de resistência de Força\n"
+    proficiencia_classe_3 = "Proficiência em testes de resistência de Destreza\n"
+    proficiencias.extend([proficiencia_classe_1, proficiencia_classe_2, proficiencia_classe_3])
+
+    caracteristica_classe_1 = "Defesa sem Armadura: Enquanto não estiver usando armadura nem escudo, sua CA é 10 + modificador de Destreza + modificador de Sabedoria\n"
+    caracteristica_classe_2 = "Artes Marciais: Você pode usar Destreza em vez de Força para ataques desarmados, rolar 1d4 de dano, e atacar desarmado como ação bônus\n"
+    caracteristicas.extend([caracteristica_classe_1, caracteristica_classe_2])
+
+    # --- Escolha de Ferramenta ---
+    while True:
+        escolha_ferramenta = int(input("\nMonge: Escolha UMA proficiência em ferramenta:\n1-Ferramentas de Artesão\n2-Instrumento Musical\n"))
+        
+        if escolha_ferramenta == 1:
+            proficiencias.append("Proficiência com Ferramentas de Artesão\n")
+            break
+        elif escolha_ferramenta == 2:
+            proficiencias.append("Proficiência com Instrumento Musical\n")
+            break
+        else:
+            print("\n[ERRO] Opção inválida!")
+
+    # --- 2 Perícias ---
+    print("\nMonge: Você ganha proficiência em DUAS perícias da lista da sua classe.")
+    # Primeira Perícia
+    while True:
+        escolha_pericia_1 = int(input("Escolha a PRIMEIRA perícia:\n1-Acrobacia\n2-Atletismo\n3-Furtividade\n4-História\n5-Intuição\n6-Religião\n"))
+        
+        if escolha_pericia_1 == 1: pericia_classe_1 = "Acrobacia\n"; break
+        elif escolha_pericia_1 == 2: pericia_classe_1 = "Atletismo\n"; break
+        elif escolha_pericia_1 == 3: pericia_classe_1 = "Furtividade\n"; break
+        elif escolha_pericia_1 == 4: pericia_classe_1 = "História\n"; break
+        elif escolha_pericia_1 == 5: pericia_classe_1 = "Intuição\n"; break
+        elif escolha_pericia_1 == 6: pericia_classe_1 = "Religião\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    # Segunda Perícia
+    while True:
+        escolha_pericia_2 = int(input("Escolha a SEGUNDA perícia (deve ser diferente da primeira):\n1-Acrobacia\n2-Atletismo\n3-Furtividade\n4-História\n5-Intuição\n6-Religião\n"))
+        
+        if escolha_pericia_2 == escolha_pericia_1:
+            print("\n[ERRO] Você já escolheu essa perícia! Escolha uma diferente.")
+            continue
+            
+        if escolha_pericia_2 == 1: pericia_classe_2 = "Acrobacia\n"; break
+        elif escolha_pericia_2 == 2: pericia_classe_2 = "Atletismo\n"; break
+        elif escolha_pericia_2 == 3: pericia_classe_2 = "Furtividade\n"; break
+        elif escolha_pericia_2 == 4: pericia_classe_2 = "História\n"; break
+        elif escolha_pericia_2 == 5: pericia_classe_2 = "Intuição\n"; break
+        elif escolha_pericia_2 == 6: pericia_classe_2 = "Religião\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    pericias.extend([pericia_classe_1, pericia_classe_2])
+
 input("\nClique enter para sair...")
