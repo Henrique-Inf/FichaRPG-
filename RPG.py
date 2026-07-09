@@ -1140,6 +1140,146 @@ elif classe == 2:
             
     magias.extend([magia_1, magia_2, magia_3, magia_4])
 
+# --- CLASSE: BRUXO ---
+elif classe == 3:
+    tamanho_dado_vida = 8
+    quantia_dado_por_nivel = 1
+    vida_max = vida_max + tamanho_dado_vida
+    
+    # O Bruxo possui "Magia de Pacto", tendo apenas 1 espaço no nível 1
+    espacos_nivel_1 = 1
+    espacos_nivel_2 = 0
+    espacos_nivel_3 = 0
+    espacos_nivel_4 = 0
+    espacos_nivel_5 = 0
 
+    proficiencia_classe_1 = "Proficiência em armaduras leves\n"
+    proficiencia_classe_2 = "Proficiência com armas simples\n"
+    proficiencia_classe_3 = "Proficiência em testes de resistência de Sabedoria\n"
+    proficiencia_classe_4 = "Proficiência em testes de resistência de Carisma\n"
+    proficiencias.extend([proficiencia_classe_1, proficiencia_classe_2, proficiencia_classe_3, proficiencia_classe_4])
+
+    caracteristica_classe_1 = "Magia de Pacto: Você pode conjurar magias de bruxo usando espaços de magia (recuperados em descanso curto). Carisma é o seu atributo de conjuração\n"
+    caracteristica_classe_2 = "Patrono Sobrenatural: Você fez um pacto com uma entidade poderosa\n"
+    caracteristicas.extend([caracteristica_classe_1, caracteristica_classe_2])
+
+    # Escolha do Patrono
+    while True:
+        escolha_patrono = int(input("\nBruxo: Escolha seu Patrono:\n1-Arquifada\n2-Corruptor\n3-Grande Antigo\n"))
+        if escolha_patrono == 1:
+            pacto = "Arquifada\n"
+            caracteristica_classe_3 = "Patrono Arquifada: Sua magia vem de um ser fada. Você ganha Presença Feérica (ação para amedrontar ou enfeitiçar)\n"
+            caracteristicas.append(caracteristica_classe_3)
+            break
+        elif escolha_patrono == 2:
+            pacto = "Corruptor\n"
+            caracteristica_classe_3 = "Patrono Corruptor: Sua magia vem de um ser do plano inferior. Você ganha Bênção do Obscuro (ganha PV temporário ao reduzir inimigo a 0 PV)\n"
+            caracteristicas.append(caracteristica_classe_3)
+            break
+        elif escolha_patrono == 3:
+            pacto = "Grande Antigo\n"
+            caracteristica_classe_3 = "Patrono Grande Antigo: Sua magia vem de um ser insondável. Você ganha Mente Desperta (comunicação telepática a até 9m)\n"
+            caracteristicas.append(caracteristica_classe_3)
+            break
+        else:
+            print("\n[ERRO] Opção inválida!")
+
+    # --- 2 Perícias ---
+    print("\nBruxo: Você ganha proficiência em DUAS perícias da lista da sua classe.")
+    # Primeira Perícia do Bruxo
+    while True:
+        escolha_pericia_1 = int(input("Escolha a PRIMEIRA perícia:\n1-Arcanismo\n2-Enganação\n3-História\n4-Intimidação\n5-Investigação\n6-Natureza\n7-Religião\n"))
+        
+        if escolha_pericia_1 == 1: pericia_classe_1 = "Arcanismo\n"; break
+        elif escolha_pericia_1 == 2: pericia_classe_1 = "Enganação\n"; break
+        elif escolha_pericia_1 == 3: pericia_classe_1 = "História\n"; break
+        elif escolha_pericia_1 == 4: pericia_classe_1 = "Intimidação\n"; break
+        elif escolha_pericia_1 == 5: pericia_classe_1 = "Investigação\n"; break
+        elif escolha_pericia_1 == 6: pericia_classe_1 = "Natureza\n"; break
+        elif escolha_pericia_1 == 7: pericia_classe_1 = "Religião\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    # Segunda Perícia do Bruxo
+    while True:
+        escolha_pericia_2 = int(input("Escolha a SEGUNDA perícia (deve ser diferente da primeira):\n1-Arcanismo\n2-Enganação\n3-História\n4-Intimidação\n5-Investigação\n6-Natureza\n7-Religião\n"))
+        
+        if escolha_pericia_2 == escolha_pericia_1:
+            print("\n[ERRO] Você já escolheu essa perícia! Escolha uma diferente.")
+            continue
+            
+        if escolha_pericia_2 == 1: pericia_classe_2 = "Arcanismo\n"; break
+        elif escolha_pericia_2 == 2: pericia_classe_2 = "Enganação\n"; break
+        elif escolha_pericia_2 == 3: pericia_classe_2 = "História\n"; break
+        elif escolha_pericia_2 == 4: pericia_classe_2 = "Intimidação\n"; break
+        elif escolha_pericia_2 == 5: pericia_classe_2 = "Investigação\n"; break
+        elif escolha_pericia_2 == 6: pericia_classe_2 = "Natureza\n"; break
+        elif escolha_pericia_2 == 7: pericia_classe_2 = "Religião\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    pericias.extend([pericia_classe_1, pericia_classe_2])
+
+    # --- 2 Truques ---
+    print("\nBruxo: Escolha DOIS truques.")
+    # Primeiro Truque
+    while True:
+        escolha_truque_1 = int(input("Escolha o PRIMEIRO truque:\n1-Ataque Certeiro\n2-Ilusão Menor\n3-Mãos Mágicas\n4-Prestidigitação\n5-Rajada Mística\n6-Toque Arrepiante\n"))
+        
+        if escolha_truque_1 == 1: truque_classe_1 = "Ataque Certeiro\n"; break
+        elif escolha_truque_1 == 2: truque_classe_1 = "Ilusão Menor\n"; break
+        elif escolha_truque_1 == 3: truque_classe_1 = "Mãos Mágicas\n"; break
+        elif escolha_truque_1 == 4: truque_classe_1 = "Prestidigitação\n"; break
+        elif escolha_truque_1 == 5: truque_classe_1 = "Rajada Mística\n"; break
+        elif escolha_truque_1 == 6: truque_classe_1 = "Toque Arrepiante\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+
+    # Segundo Truque
+    while True:
+        escolha_truque_2 = int(input("Escolha o SEGUNDO truque (deve ser diferente do primeiro):\n1-Ataque Certeiro\n2-Ilusão Menor\n3-Mãos Mágicas\n4-Prestidigitação\n5-Rajada Mística\n6-Toque Arrepiante\n"))
+        
+        if escolha_truque_2 == escolha_truque_1:
+            print("\n[ERRO] Você já escolheu esse truque! Escolha um diferente.")
+            continue
+            
+        if escolha_truque_2 == 1: truque_classe_2 = "Ataque Certeiro\n"; break
+        elif escolha_truque_2 == 2: truque_classe_2 = "Ilusão Menor\n"; break
+        elif escolha_truque_2 == 3: truque_classe_2 = "Mãos Mágicas\n"; break
+        elif escolha_truque_2 == 4: truque_classe_2 = "Prestidigitação\n"; break
+        elif escolha_truque_2 == 5: truque_classe_2 = "Rajada Mística\n"; break
+        elif escolha_truque_2 == 6: truque_classe_2 = "Toque Arrepiante\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+            
+    truques.extend([truque_classe_1, truque_classe_2])
+
+    # --- 2 Magias de Nível 1 ---
+    print("\nBruxo: Escolha DUAS magias de nível 1.")
+    # Primeira Magia
+    while True:
+        escolha_magia_1 = int(input("Escolha a PRIMEIRA magia:\n1-Armadura de Agathys\n2-Braços de Hadar\n3-Compreender Idiomas\n4-Enfeitiçar Pessoa\n5-Proteção contra o Bem e Mal\n6-Recuo Acelerado\n"))
+        
+        if escolha_magia_1 == 1: magia_classe_1 = "Armadura de Agathys\n"; break
+        elif escolha_magia_1 == 2: magia_classe_1 = "Braços de Hadar\n"; break
+        elif escolha_magia_1 == 3: magia_classe_1 = "Compreender Idiomas\n"; break
+        elif escolha_magia_1 == 4: magia_classe_1 = "Enfeitiçar Pessoa\n"; break
+        elif escolha_magia_1 == 5: magia_classe_1 = "Proteção contra o Bem e Mal\n"; break
+        elif escolha_magia_1 == 6: magia_classe_1 = "Recuo Acelerado\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+
+    # Segunda Magia
+    while True:
+        escolha_magia_2 = int(input("Escolha a SEGUNDA magia (deve ser diferente da primeira):\n1-Armadura de Agathys\n2-Braços de Hadar\n3-Compreender Idiomas\n4-Enfeitiçar Pessoa\n5-Proteção contra o Bem e Mal\n6-Recuo Acelerado\n"))
+        
+        if escolha_magia_2 == escolha_magia_1:
+            print("\n[ERRO] Você já escolheu essa magia! Escolha uma diferente.")
+            continue
+            
+        if escolha_magia_2 == 1: magia_classe_2 = "Armadura de Agathys\n"; break
+        elif escolha_magia_2 == 2: magia_classe_2 = "Braços de Hadar\n"; break
+        elif escolha_magia_2 == 3: magia_classe_2 = "Compreender Idiomas\n"; break
+        elif escolha_magia_2 == 4: magia_classe_2 = "Enfeitiçar Pessoa\n"; break
+        elif escolha_magia_2 == 5: magia_classe_2 = "Proteção contra o Bem e Mal\n"; break
+        elif escolha_magia_2 == 6: magia_classe_2 = "Recuo Acelerado\n"; break
+        else: print("\n[ERRO] Opção inválida!")
+
+    magias.extend([magia_classe_1, magia_classe_2])
 
 input("\nClique enter para sair...")
